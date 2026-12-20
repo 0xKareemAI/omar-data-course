@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 07: Relationships &amp; Outliers | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    [lang="ar"] {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    .ar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 12px;
+    }
+    .ar-inline {
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .mini-kpi {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mini-kpi strong {
+      font-family: var(--th-font-display);
+      color: var(--th-navy);
+      font-size: 0.98rem;
+    }
+    .mini-kpi span {
+      font-size: 0.84rem;
+      color: var(--th-muted);
+      font-weight: 600;
+    }
+    .compact-code pre {
+      font-size: 0.78rem;
+      line-height: 1.44;
+      padding: 12px 16px;
+    }
+    .step-panel-box {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .step-panel-box[hidden] {
+      display: none;
+    }
+    .svg-stage {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mission-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      font-weight: 600;
+    }
+    .practice-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .practice-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--th-font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--th-radius-pill);
+      background: var(--th-surface-purple);
+      color: var(--th-purple-text);
+      border: 1.5px solid #C4B5FD;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      .step-panel-box {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <main class="deck-stage"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Session 07 Cover — Relationships &amp; Outliers"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Track 1 · Session 07</span> <span class="ar-tag"><span lang="ar" dir="rtl">الجلسة 07: العلاقات والقيم الشاذة</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex;flex-direction:column;gap:14px;"> <span class="lesson-pill is-purple" style="align-self:flex-start;">Visual Detective Work · <span lang="ar" dir="rtl">تحليل البيانات</span></span> <h1 class="slide-headline" style="font-size:clamp(1.9rem,3vw,2.55rem);">
+              Relationships, Correlations &amp; Outliers </h1> <p class="slide-sub" style="font-size:1.06rem;">
+              Averages can hide the truth. Today you will uncover how variables move together — and spot the rare superstars or data bugs hiding in the corners. </p> <div class="grid-2" style="gap:10px;margin-top:4px;"> <div class="mini-kpi"> <strong>Scatter Plots</strong> <span>See how two numeric columns relate</span> </div> <div class="mini-kpi"> <strong>Box Plots &amp; IQR</strong> <span>Spot spread, medians, and outliers</span> </div> <div class="mini-kpi"> <strong>Correlation Matrix</strong> <span>Measure strength from -1 to +1</span> </div> <div class="mini-kpi"> <strong>Outlier Detective</strong> <span>Data error vs genuine superstar</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Tech Hero Academy · Omar Data Analytics Roadmap</span> <span>Press &rarr; to start · O for Overview</span> </footer> </section> <!-- SLIDE 2: VISUAL SVG DIAGRAM --> <section class="slide" data-title="Scatter Trends &amp; Box Plot IQR Anatomy"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-teal">Visual Intuition</span> <span class="ar-tag"><span lang="ar" dir="rtl">فهم التشتت والقيم الشاذة</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">How Analysts Spot Trends &amp; Outliers Visually</h2> <p class="slide-sub">Scatter plots reveal two-variable trends; box plots dissect spread using quartiles so outliers pop right out.</p> </div> <div class="svg-stage" style="padding:14px 16px;"> <svg viewBox="0 0 960 255" width="100%" aria-label="Scatter plot trend with outlier and box plot IQR anatomy diagram"> <!-- Left: Scatter Plot --> <rect x="10" y="8" width="460" height="238" rx="16" fill="#F4F9FF" stroke="#8ACDF8" stroke-width="2"/> <text x="30" y="34" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#15499F">Scatter Plot: Trend + Outlier</text> <line x1="56" y1="205" x2="440" y2="205" stroke="#94A3B8" stroke-width="2"/> <line x1="56" y1="54" x2="56" y2="205" stroke="#94A3B8" stroke-width="2"/> <text x="248" y="230" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Minutes Played (X)</text> <text x="28" y="132" text-anchor="middle" transform="rotate(-90 28 132)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Goals (Y)</text> <line x1="72" y1="190" x2="412" y2="94" stroke="#00B4C6" stroke-width="2.5" stroke-dasharray="6 5"/> <circle cx="96" cy="182" r="5.5" fill="#1D68D4"/> <circle cx="132" cy="170" r="5.5" fill="#1D68D4"/> <circle cx="164" cy="166" r="5.5" fill="#1D68D4"/> <circle cx="204" cy="148" r="5.5" fill="#1D68D4"/> <circle cx="242" cy="142" r="5.5" fill="#1D68D4"/> <circle cx="282" cy="128" r="5.5" fill="#1D68D4"/> <circle cx="326" cy="118" r="5.5" fill="#1D68D4"/> <circle cx="372" cy="105" r="5.5" fill="#1D68D4"/> <circle cx="402" cy="98" r="5.5" fill="#1D68D4"/> <!-- Outlier dot --> <circle cx="182" cy="74" r="14" fill="none" stroke="#E11D48" stroke-width="2.5"/> <circle cx="182" cy="74" r="6" fill="#E11D48"/> <text x="204" y="76" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#9F1239">Outlier! (Few mins, huge goals)</text> <!-- Right: Box Plot Anatomy --> <rect x="490" y="8" width="460" height="238" rx="16" fill="#FFF4E3" stroke="#FFB703" stroke-width="2"/> <text x="510" y="34" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#9A4800">Box Plot Anatomy (IQR Rule)</text> <!-- Horizontal box plot --> <line x1="540" y1="130" x2="620" y2="130" stroke="#010C2A" stroke-width="2.5"/> <line x1="540" y1="112" x2="540" y2="148" stroke="#010C2A" stroke-width="2.5"/> <rect x="620" y="96" width="160" height="68" rx="8" fill="#8ACDF8" stroke="#1D68D4" stroke-width="2.5"/> <line x1="692" y1="96" x2="692" y2="164" stroke="#010C2A" stroke-width="3.5"/> <line x1="780" y1="130" x2="848" y2="130" stroke="#010C2A" stroke-width="2.5"/> <line x1="848" y1="112" x2="848" y2="148" stroke="#010C2A" stroke-width="2.5"/> <!-- Outliers --> <circle cx="892" cy="130" r="6" fill="#E11D48"/> <circle cx="918" cy="130" r="6" fill="#E11D48"/> <!-- Labels --> <text x="540" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">Min</text> <text x="620" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#15499F">Q1 (25%)</text> <text x="692" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#010C2A">Median</text> <text x="780" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#15499F">Q3 (75%)</text> <text x="848" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">Max Whisker</text> <text x="905" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#9F1239">Outliers</text> <text x="700" y="216" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#9A4800">Middle 50% of data = IQR (Q3 - Q1) · Dots past 1.5×IQR are flagged</text> </svg> </div> </div> <footer class="slide-footer"> <span>Session 07 · Relationships &amp; Outliers</span> <span>Slide 2 of 7</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="4 Visual Detective Tools"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Interactive Toolkit</span> <span class="ar-tag"><span lang="ar" dir="rtl">أدوات التحليل البصري</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">4 Plots to Diagnose Any Numeric Dataset</h2> <p class="slide-sub">Click each tab to see how Seaborn and Pandas reveal hidden relationships and outliers.</p> </div> <div data-step-group style="display:flex;flex-direction:column;gap:14px;"> <div class="step-tabs" role="tablist" aria-label="Relationship and outlier tools"> <button type="button" class="step-tab-btn" data-step-target="s7-1" aria-selected="true"> <span class="step-num-badge">1</span> <span>Scatter + Hue</span> </button> <button type="button" class="step-tab-btn" data-step-target="s7-2" aria-selected="false"> <span class="step-num-badge">2</span> <span>Box Plot</span> </button> <button type="button" class="step-tab-btn" data-step-target="s7-3" aria-selected="false"> <span class="step-num-badge">3</span> <span>Correlation (.corr)</span> </button> <button type="button" class="step-tab-btn" data-step-target="s7-4" aria-selected="false"> <span class="step-num-badge">4</span> <span>Heatmap</span> </button> </div> <div class="step-panel-box" data-step-panel="s7-1"> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">2 Variables + Color Group with <span class="code-term">sns.scatterplot</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Put your driver on <span class="code-term">x</span>, outcome on <span class="code-term">y</span>, and add <span class="code-term">hue=</span> to color-code categories like position or genre! </p> <div class="info-card is-sky" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-cobalt-text);">Adding alpha=0.75 helps when dots overlap.</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Scatter Plot</span></div> <pre><code>sns.scatterplot(
+    data=df, x="minutes", y="goals",
+    hue="position", s=80, alpha=0.8
+)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s7-2" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Compare Spread &amp; Outliers with <span class="code-term">sns.boxplot</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Box plots show medians (not skewed by outliers like averages!) and automatically flag extreme points outside the whiskers. </p> <div class="info-card is-orange" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-orange-text);">Always investigate outlier dots: is it a typo (e.g. age=999) or a legend?</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Box Plot by Group</span></div> <pre><code>sns.boxplot(
+    data=df,
+    x="league",
+    y="market_value_m"
+)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s7-3" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Measure Linear Strength: <span class="code-term">-1</span> to <span class="code-term">+1</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;"> <strong>+0.80</strong> = strong positive (both rise together). <strong>-0.80</strong> = strong negative (one rises, other falls). <strong>0.0</strong> = no linear link. </p> <div class="info-card is-teal" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-teal-text);">Remember: Correlation does NOT prove causation!</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Correlation Table</span></div> <pre><code>corr = df.corr(numeric_only=True)
+print(corr.round(2))</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s7-4" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Scan Every Pair with <span class="code-term">sns.heatmap</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Instead of squinting at decimals, color-code your <span class="code-term">corr</span> matrix with <span class="code-term">annot=True</span> and <span class="code-term">cmap="coolwarm"</span>. </p> <div class="info-card is-mint" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-mint-text);">Set vmin=-1, vmax=1 so 0 is always neutral white/light.</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Annotated Heatmap</span></div> <pre><code>sns.heatmap(
+    corr, annot=True, fmt=".2f",
+    cmap="coolwarm", vmin=-1, vmax=1
+)</code></pre> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 07 · Visual Detective Tools</span> <span>Slide 3 of 7</span> </footer> </section> <!-- SLIDE 4: COPYABLE COLAB CODE CARD --> <section class="slide" data-title="Live Colab Demo — Scatter, Box &amp; Heatmap"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Live Demo · Google Colab</span> <span class="ar-tag"><span lang="ar" dir="rtl">دليل الكود</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;"> <div> <h2 class="slide-headline">Run a Complete Relationship &amp; Outlier Check</h2> <p class="slide-sub">Spot how shots, minutes, and goals connect — and catch an outlier player in one Colab cell.</p> </div> <span class="lesson-pill is-mint">Includes Scatter + Heatmap</span> </div> <div class="code-card compact-code"> <div class="code-card-header"> <span>session_07_relationships_outliers.py</span> <button type="button" class="copy-code-btn" data-copy-target="s7-colab-code">Copy Code</button> </div> <pre><code id="s7-colab-code">import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.DataFrame({
+    "minutes": [900, 1400, 1800, 2100, 2500, 2700, 1100],
+    "shots":   [18,  29,   41,   48,   62,   70,   55],
+    "goals":   [3,   6,    9,    11,   16,   19,   17],
+    "pos":     ["MID", "MID", "FWD", "FWD", "FWD", "FWD", "FWD"]
+})
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+sns.scatterplot(data=df, x="shots", y="goals", hue="pos", s=90, ax=axes[0])
+axes[0].set_title("Shots vs Goals (Spot the High-Efficiency Outlier)")
+
+corr = df[["minutes", "shots", "goals"]].corr()
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1, ax=axes[1])
+axes[1].set_title("Correlation Matrix")
+plt.tight_layout()
+plt.show()</code></pre> </div> </div> <footer class="slide-footer"> <span>Session 07 · Google Colab Demo</span> <span>Slide 4 of 7</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — Outlier Detective"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-orange">Guided Practice</span> <span class="ar-tag"><span lang="ar" dir="rtl">تدريب موجّه</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Omar's Outlier Detective Sprint</h2> <p class="slide-sub">Investigate these 3 live questions in Google Colab using your dataset.</p> </div> <div class="grid-2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;"> <div class="practice-card"> <span class="practice-badge">Question 01 · Scatter</span> <h3 style="font-size:1.06rem;">Find the Trend &amp; Rebel</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Plot two numeric metrics with <span class="code-term">sns.scatterplot</span> + <span class="code-term">hue=</span>. Filter the table to print the exact row for the furthest outlier! </p> <div class="info-card is-sky" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-cobalt-text);">Is it a data bug or a real standout?</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Question 02 · Box Plot</span> <h3 style="font-size:1.06rem;">Compare Medians &amp; Spread</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Draw a <span class="code-term">sns.boxplot</span> across 3–5 categories. Which group has the highest median line, and which has the tallest IQR box? </p> <div class="info-card is-purple" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-purple-text);">Try adding showfliers=True (default).</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Question 03 · Heatmap</span> <h3 style="font-size:1.06rem;">Strongest Pair</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Compute <span class="code-term">df.corr(numeric_only=True)</span> and draw a heatmap. Name the strongest positive and strongest negative pairs. </p> <div class="info-card is-teal" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-teal-text);">Ignore the 1.00 diagonal!</span> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 07 · Guided Practice</span> <span>Slide 5 of 7</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission — Spot &amp; Explain Outliers"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-mint">Weekly Mission</span> <span class="ar-tag"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="grid-2-wide"> <div style="display:flex;flex-direction:column;gap:12px;"> <h2 class="slide-headline">This Week's Mission <span lang="ar" dir="rtl" class="ar-inline">· مهمة الأسبوع</span></h2> <p class="slide-sub">Go beyond averages — inspect relationships and diagnose at least one real outlier in your dataset.</p> <div class="info-card is-mint"> <h3 style="font-size:1.05rem;">3 Concrete Deliverables</h3> <ol class="mission-list"> <li><strong>Scatter + Box + Heatmap:</strong> Produce one of each on your dataset with clear titles and axis units.</li> <li><strong>Name the Strongest Link:</strong> Write 1 sentence interpreting the highest correlation coefficient you found (and why it does not automatically mean causation).</li> <li><strong>Outlier Investigation:</strong> Print the row for 1 extreme outlier and decide: keep it (real superstar) or drop/fix it (bad data)?</li> </ol> </div> </div> <div class="aside-stack"> <div class="info-card is-orange" style="width:100%;"> <h3 style="font-size:1.02rem;">Looking Ahead to Session 08</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+                Next week is <strong>Guided Mini-EDA</strong> — where we put Cleaning, Merging, Charts, and Outliers together into one full story! </p> </div>
+</div> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_07_relationships_outliers">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Plot a scatter chart to check a two-variable trend</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Plot a box plot to spot outliers visually</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Explain 1 unusual outlier in plain English</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 07 · Weekly Mission</span> <span>Slide 6 of 7</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz — Correlation &amp; Outliers"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Quick Check</span> <span class="ar-tag"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Quick Check <span lang="ar" dir="rtl" class="ar-inline">· اختبر فهمك</span></h2> <p class="slide-sub" style="margin-top:4px;">
+            In a mobile games dataset, <span class="code-term">price_usd</span> and <span class="code-term">downloads</span> have a correlation of <strong>-0.82</strong>. What does this tell you? </p> </div> <div data-quiz style="display:flex;flex-direction:column;gap:12px;"> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="Not quite! A negative correlation (-0.82) means they move in OPPOSITE directions, not the same direction."> <span class="quiz-letter">A</span> <span>Higher price strongly leads to MORE downloads</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="0.82 is very close to -1.0, so it is a STRONG relationship, not zero relationship."> <span class="quiz-letter">B</span> <span>There is almost no relationship between price and downloads</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Spot on! -0.82 shows a strong inverse relationship: as price goes up, downloads tend to go down — though other factors (like game quality) may also play a role."> <span class="quiz-letter">C</span> <span>Strong negative link: higher-priced games tend to have fewer downloads (correlation &ne; causation)</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Correlation ranges from -1 to +1; -0.82 does NOT mean 82% of games are outliers."> <span class="quiz-letter">D</span> <span>82% of the rows are outliers and must be deleted</span> </button> </div> <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> </div> <footer class="slide-footer"> <span>Session 07 · Quick Check</span> <span>Slide 7 of 7</span> </footer> </section> </main> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden> <div class="overview-panel" role="dialog" aria-modal="true" aria-label="Slide overview"> <div class="overview-head"> <h2 style="font-size:1.25rem;">Session 07 Slides · <span lang="ar" dir="rtl">نظرة عامة</span></h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

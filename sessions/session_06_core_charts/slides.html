@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 06: Core Charts (Matplotlib &amp; Seaborn) | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    [lang="ar"] {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    .ar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 12px;
+    }
+    .ar-inline {
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .mini-kpi {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mini-kpi strong {
+      font-family: var(--th-font-display);
+      color: var(--th-navy);
+      font-size: 0.98rem;
+    }
+    .mini-kpi span {
+      font-size: 0.84rem;
+      color: var(--th-muted);
+      font-weight: 600;
+    }
+    .compact-code pre {
+      font-size: 0.78rem;
+      line-height: 1.44;
+      padding: 12px 16px;
+    }
+    .step-panel-box {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .step-panel-box[hidden] {
+      display: none;
+    }
+    .svg-stage {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mission-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      font-weight: 600;
+    }
+    .practice-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .practice-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--th-font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--th-radius-pill);
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+      border: 1.5px solid var(--th-sky);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      .step-panel-box {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <main class="deck-stage"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Session 06 Cover — Core Charts"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Track 1 · Session 06</span> <span class="ar-tag"><span lang="ar" dir="rtl">الجلسة 06: الرسوم البيانية الأساسية</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex;flex-direction:column;gap:14px;"> <span class="lesson-pill is-teal" style="align-self:flex-start;">Matplotlib &amp; Seaborn · <span lang="ar" dir="rtl">تصوير البيانات</span></span> <h1 class="slide-headline" style="font-size:clamp(1.9rem,3vw,2.55rem);">
+              Core Charts That Tell a Clear Story </h1> <p class="slide-sub" style="font-size:1.06rem;">
+              Humans spot patterns in pictures 10x faster than in tables. Today you will turn Pandas numbers into crisp bar, line, and histogram plots. </p> <div class="grid-2" style="gap:10px;margin-top:4px;"> <div class="mini-kpi"> <strong>Bar Chart</strong> <span>Compare categories side by side</span> </div> <div class="mini-kpi"> <strong>Line Chart</strong> <span>Track changes across time</span> </div> <div class="mini-kpi"> <strong>Histogram</strong> <span>See how values are distributed</span> </div> <div class="mini-kpi"> <strong>Titles &amp; Labels</strong> <span>Make every chart self-explanatory</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Tech Hero Academy · Omar Data Analytics Roadmap</span> <span>Press &rarr; to start · O for Overview</span> </footer> </section> <!-- SLIDE 2: VISUAL SVG CHART GALLERY --> <section class="slide" data-title="Choosing the Right Chart (SVG Guide)"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-teal">Chart Selector</span> <span class="ar-tag"><span lang="ar" dir="rtl">اختيار الرسم المناسب</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Match Your Question to the Right Plot</h2> <p class="slide-sub">Before writing a single line of Seaborn code, ask: am I comparing groups, tracking time, or checking a distribution?</p> </div> <div class="svg-stage" style="padding:16px 18px;"> <svg viewBox="0 0 960 250" width="100%" aria-label="Visual comparison of Bar Chart, Line Chart, and Histogram"> <!-- Panel 1: Bar --> <rect x="10" y="8" width="298" height="234" rx="16" fill="#F4F9FF" stroke="#8ACDF8" stroke-width="2"/> <text x="28" y="34" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#15499F">1. Bar Chart · Compare Groups</text> <text x="28" y="54" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#475569">Ex: Avg goals by league</text> <line x1="34" y1="196" x2="282" y2="196" stroke="#94A3B8" stroke-width="2"/> <line x1="34" y1="74" x2="34" y2="196" stroke="#94A3B8" stroke-width="2"/> <rect x="56" y="96" width="38" height="100" rx="6" fill="#1D68D4"/> <rect x="114" y="122" width="38" height="74" rx="6" fill="#00B4C6"/> <rect x="172" y="142" width="38" height="54" rx="6" fill="#0EDBEF"/> <rect x="230" y="158" width="38" height="38" rx="6" fill="#8ACDF8"/> <text x="158" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#15499F">sns.barplot(x, y)</text> <!-- Panel 2: Line --> <rect x="331" y="8" width="298" height="234" rx="16" fill="#E0F9FB" stroke="#00B4C6" stroke-width="2"/> <text x="349" y="34" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#005A66">2. Line Chart · Trend Over Time</text> <text x="349" y="54" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#475569">Ex: Streams per month (2020–2025)</text> <line x1="356" y1="196" x2="604" y2="196" stroke="#94A3B8" stroke-width="2"/> <line x1="356" y1="74" x2="356" y2="196" stroke="#94A3B8" stroke-width="2"/> <polyline points="374,172 420,152 466,160 512,114 558,104 596,84" fill="none" stroke="#00B4C6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/> <circle cx="374" cy="172" r="5" fill="#010C2A"/> <circle cx="420" cy="152" r="5" fill="#010C2A"/> <circle cx="466" cy="160" r="5" fill="#010C2A"/> <circle cx="512" cy="114" r="5" fill="#010C2A"/> <circle cx="558" cy="104" r="5" fill="#010C2A"/> <circle cx="596" cy="84" r="5" fill="#FC8700"/> <text x="480" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#005A66">sns.lineplot(x, y)</text> <!-- Panel 3: Histogram --> <rect x="652" y="8" width="298" height="234" rx="16" fill="#FFF4E3" stroke="#FFB703" stroke-width="2"/> <text x="670" y="34" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#9A4800">3. Histogram · Distribution</text> <text x="670" y="54" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#475569">Ex: How player ages spread out</text> <line x1="678" y1="196" x2="926" y2="196" stroke="#94A3B8" stroke-width="2"/> <line x1="678" y1="74" x2="678" y2="196" stroke="#94A3B8" stroke-width="2"/> <rect x="688" y="170" width="36" height="26" fill="#FFB703" stroke="#FFF4E3" stroke-width="1.5"/> <rect x="724" y="132" width="36" height="64" fill="#FC8700" stroke="#FFF4E3" stroke-width="1.5"/> <rect x="760" y="88" width="36" height="108" fill="#FC8700" stroke="#FFF4E3" stroke-width="1.5"/> <rect x="796" y="106" width="36" height="90" fill="#FC8700" stroke="#FFF4E3" stroke-width="1.5"/> <rect x="832" y="148" width="36" height="48" fill="#FFB703" stroke="#FFF4E3" stroke-width="1.5"/> <rect x="868" y="176" width="36" height="20" fill="#FFB703" stroke="#FFF4E3" stroke-width="1.5"/> <text x="801" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#9A4800">sns.histplot(x, bins=20)</text> </svg> </div> </div> <footer class="slide-footer"> <span>Session 06 · Visual Chart Guide</span> <span>Slide 2 of 7</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="Matplotlib &amp; Seaborn Anatomy"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Plot Anatomy</span> <span class="ar-tag"><span lang="ar" dir="rtl">عناصر الرسم البياني</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">How Matplotlib &amp; Seaborn Work Together</h2> <p class="slide-sub">Think of Seaborn (<span class="code-term">sns</span>) as the fast chart painter, and Matplotlib (<span class="code-term">plt</span>) as the frame, title, and labels around it.</p> </div> <div data-step-group style="display:flex;flex-direction:column;gap:14px;"> <div class="step-tabs" role="tablist" aria-label="Chart building steps"> <button type="button" class="step-tab-btn" data-step-target="s6-1" aria-selected="true"> <span class="step-num-badge">1</span> <span>Bar Plot</span> </button> <button type="button" class="step-tab-btn" data-step-target="s6-2" aria-selected="false"> <span class="step-num-badge">2</span> <span>Line Plot</span> </button> <button type="button" class="step-tab-btn" data-step-target="s6-3" aria-selected="false"> <span class="step-num-badge">3</span> <span>Histogram</span> </button> <button type="button" class="step-tab-btn" data-step-target="s6-4" aria-selected="false"> <span class="step-num-badge">4</span> <span>Labels &amp; Polish</span> </button> </div> <div class="step-panel-box" data-step-panel="s6-1"> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Comparing Categories with <span class="code-term">sns.barplot</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Pass a categorical column and a numeric column. Tip: flip to horizontal bars when category names are long so text stays easy to read! </p> <div class="info-card is-sky" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-cobalt-text);">Sort your grouped table first so bars appear tallest-to-shortest.</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Sorted Horizontal Bar</span></div> <pre><code>top_genres = df.groupby("genre")["streams"].mean().sort_values(ascending=False).reset_index()
+sns.barplot(data=top_genres, x="streams", y="genre")</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s6-2" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Tracking Time with <span class="code-term">sns.lineplot</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Use line plots ONLY when your x-axis has a natural order (years, months, matchdays). Adding <span class="code-term">marker="o"</span> highlights each point. </p> <div class="info-card is-teal" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-teal-text);">Never use a line chart for unordered categories like Team Names!</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Trend Over Years</span></div> <pre><code>sns.lineplot(
+    data=yearly_df,
+    x="season_year", y="goals",
+    marker="o", linewidth=2.5
+)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s6-3" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Inspecting Spread with <span class="code-term">sns.histplot</span></h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                A histogram groups one numeric column into equal buckets (<span class="code-term">bins</span>) and counts how many rows land in each bucket. </p> <div class="info-card is-orange" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-orange-text);">Try bins=15 or bins=25; add kde=True to see the smooth curve.</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Distribution Check</span></div> <pre><code>sns.histplot(
+    data=df, x="tempo_bpm",
+    bins=20, kde=True
+)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s6-4" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Always Finish with Titles &amp; Axis Labels</h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                An unlabeled chart is half-finished. Put the main takeaway in <span class="code-term">plt.title()</span> and include units in <span class="code-term">xlabel</span> / <span class="code-term">ylabel</span>. </p> <div class="info-card is-mint" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-mint-text);">Call plt.tight_layout() before plt.show() so labels never clip.</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Professional Frame</span></div> <pre><code>plt.figure(figsize=(8, 4.5))
+sns.barplot(...)
+plt.title("Pop &amp; Hip-Hop Lead Average Streams")
+plt.xlabel("Average Streams (Millions)")
+plt.ylabel("Music Genre")
+plt.tight_layout()
+plt.show()</code></pre> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 06 · Matplotlib &amp; Seaborn</span> <span>Slide 3 of 7</span> </footer> </section> <!-- SLIDE 4: COPYABLE COLAB CODE CARD --> <section class="slide" data-title="Live Colab Demo — 3 Charts in One Notebook"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Live Demo · Google Colab</span> <span class="ar-tag"><span lang="ar" dir="rtl">دليل الكود</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;"> <div> <h2 class="slide-headline">Clean Theme + Bar &amp; Histogram in Colab</h2> <p class="slide-sub">Copy this starter template into Google Colab to get crisp, presentation-ready charts instantly.</p> </div> <span class="lesson-pill is-mint">sns.set_theme(style="whitegrid")</span> </div> <div class="code-card compact-code"> <div class="code-card-header"> <span>session_06_core_charts.py</span> <button type="button" class="copy-code-btn" data-copy-target="s6-colab-code">Copy Code</button> </div> <pre><code id="s6-colab-code">import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid", palette="deep")
+games = pd.DataFrame({
+    "genre": ["Action", "RPG", "Sports", "Indie", "Racing"],
+    "avg_hours": [42, 68, 51, 19, 28]
+}).sort_values("avg_hours", ascending=False)
+
+plt.figure(figsize=(8, 4))
+sns.barplot(data=games, x="avg_hours", y="genre", hue="genre", legend=False)
+plt.title("RPG Players Log the Highest Average Playtime")
+plt.xlabel("Average Playtime (Hours)")
+plt.ylabel("Game Genre")
+plt.tight_layout()
+plt.show()</code></pre> </div> </div> <footer class="slide-footer"> <span>Session 06 · Google Colab Demo</span> <span>Slide 4 of 7</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — Build 3 Charts Live"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-orange">Guided Practice</span> <span class="ar-tag"><span lang="ar" dir="rtl">تدريب موجّه</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Omar's Live Chart Sprint</h2> <p class="slide-sub">Type the code yourself in Colab to answer these 3 questions with visual proof.</p> </div> <div class="grid-2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;"> <div class="practice-card"> <span class="practice-badge">Question 01 · Bar</span> <h3 style="font-size:1.06rem;">Top 5 Clubs or Artists</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Group by team/artist, take the top 5 by total points or streams, and plot a sorted bar chart with a clear title. </p> <div class="info-card is-sky" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-cobalt-text);">Check: Did you include units on the axis?</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Question 02 · Line</span> <h3 style="font-size:1.06rem;">Season Trend</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Plot a metric over years or matchdays using <span class="code-term">sns.lineplot(..., marker="o")</span>. Spot the peak year! </p> <div class="info-card is-teal" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-teal-text);">Try adding plt.ylim(0, None) if needed.</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Question 03 · Histogram</span> <h3 style="font-size:1.06rem;">Spot the Typical Range</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Plot <span class="code-term">sns.histplot</span> on player ratings or song durations. Test <span class="code-term">bins=10</span> vs <span class="code-term">bins=25</span>. </p> <div class="info-card is-orange" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-orange-text);">Which bin count looks clearest?</span> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 06 · Guided Practice</span> <span>Slide 5 of 7</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission — 3 Clean Charts"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-mint">Weekly Mission</span> <span class="ar-tag"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="grid-2-wide"> <div style="display:flex;flex-direction:column;gap:12px;"> <h2 class="slide-headline">This Week's Mission <span lang="ar" dir="rtl" class="ar-inline">· مهمة الأسبوع</span></h2> <p class="slide-sub">Turn your Session 05 dataset into 3 publication-ready charts in Google Colab.</p> <div class="info-card is-mint"> <h3 style="font-size:1.05rem;">Mission Checklist</h3> <ol class="mission-list"> <li><strong>3 Distinct Chart Types:</strong> Build 1 sorted bar chart, 1 line chart over time, and 1 histogram on your chosen dataset.</li> <li><strong>Story-Driven Titles:</strong> Replace generic titles like "Chart 1" with insight titles (e.g., "Action Games Dominate Top-20 Releases").</li> <li><strong>1-Sentence Takeaway:</strong> Under each chart, add a Markdown cell answering the question that chart was built for.</li> </ol> </div> </div> <div class="aside-stack"> <div class="info-card is-sky" style="width:100%;"> <h3 style="font-size:1.02rem;">Quality Rule Before Submitting</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+                Zoom out and look at each chart for 3 seconds: can someone understand the topic, units, and main takeaway without reading your code? </p> </div>
+</div> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_06_core_charts">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Build 1 bar chart, 1 line chart, and 1 histogram</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Add clear titles and labeled X/Y axes to every chart</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Write 1 insight sentence under each chart</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 06 · Weekly Mission</span> <span>Slide 6 of 7</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz — Core Charts"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Quick Check</span> <span class="ar-tag"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Quick Check <span lang="ar" dir="rtl" class="ar-inline">· اختبر فهمك</span></h2> <p class="slide-sub" style="margin-top:4px;">
+            You have a column of <strong>800 song tempos (BPM)</strong> ranging from 65 to 190, and you want to see which tempo ranges are most common. Which chart is best? </p> </div> <div data-quiz style="display:flex;flex-direction:column;gap:12px;"> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="A line chart tracks a metric over ordered time steps, not the frequency distribution of 800 numeric values."> <span class="quiz-letter">A</span> <span>Line chart (<span class="code-term">sns.lineplot</span>)</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Bar charts compare distinct categories (like genres). With 800 continuous BPM values, you want bins!"> <span class="quiz-letter">B</span> <span>Bar chart of every single BPM number</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Correct! A histogram groups continuous numbers into bins so you can immediately see where most songs cluster."> <span class="quiz-letter">C</span> <span>Histogram (<span class="code-term">sns.histplot(x="bpm", bins=20)</span>)</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="A pie chart with dozens of tempo slices would be unreadable. Histograms are built for numeric distributions."> <span class="quiz-letter">D</span> <span>Pie chart of all BPM values</span> </button> </div> <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> </div> <footer class="slide-footer"> <span>Session 06 · Quick Check</span> <span>Slide 7 of 7</span> </footer> </section> </main> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden> <div class="overview-panel" role="dialog" aria-modal="true" aria-label="Slide overview"> <div class="overview-head"> <h2 style="font-size:1.25rem;">Session 06 Slides · <span lang="ar" dir="rtl">نظرة عامة</span></h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

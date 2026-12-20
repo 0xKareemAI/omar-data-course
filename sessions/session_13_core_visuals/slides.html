@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 13: Core Visuals &amp; Interactivity | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ar-tag {
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .hero-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-start: 4px;
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hero-point-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-surface-purple);
+      color: var(--th-purple-text);
+      border: 1.5px solid #C4B5FD;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--th-font-display);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .wireframe-wrap {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wireframe-svg {
+      inline-size: 100%;
+      max-block-size: 325px;
+      height: auto;
+    }
+
+    .step-panel-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .step-panel-card[hidden] {
+      display: none;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+    }
+
+    .mini-box {
+      background: var(--th-canvas);
+      border: 2px dashed var(--th-sky);
+      border-radius: var(--th-radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .task-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    .mission-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #FFF4E3 0%, #E6F5FF 100%);
+      border: 2px solid var(--th-amber);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 18px;
+    }
+
+    .code-card pre {
+      font-size: 0.81rem;
+      line-height: 1.48;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 900px) {
+      .step-panel-card, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <main class="deck-stage" aria-label="Session 13 Slides: Core Visuals and Interactivity"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Cover — Core Visuals &amp; Interactivity"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Track 2 • Session 13 <span class="ar-tag" lang="ar" dir="rtl">• المسار الثاني</span></span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">لوحة البيانات التفاعلية</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">
+            ← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span> </a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex; flex-direction:column; gap:12px;"> <span class="lesson-pill is-orange" style="align-self:flex-start;">📊 Power BI Report View • Core Concept</span> <h1 class="slide-headline" style="font-size:clamp(1.85rem, 3vw, 2.55rem);">
+              Core Visuals &amp; Interactivity </h1> <p class="slide-sub">
+              Turn your clean Star Schema from Session 12 into a 1-page interactive overview page with <span class="code-term">KPI Cards</span>, <span class="code-term">Bar/Line Charts</span>, <span class="code-term">Slicers</span>, and live <span class="code-term">Cross-Filtering</span>. </p> <div class="hero-list"> <div class="hero-point"> <span class="hero-point-num">1</span> <span>Choose the right core visual for each business question</span> </div> <div class="hero-point"> <span class="hero-point-num">2</span> <span>Wire slicers &amp; cross-filtering so one click updates the whole page</span> </div> <div class="hero-point"> <span class="hero-point-num">3</span> <span>Deliverable: 1-page interactive Power BI overview for Omar's dataset</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 13 • Core Visuals &amp; Interactivity</span> <span>Use ← → arrows or bottom bar • Press <strong>O</strong> for overview</span> </footer> </section> <!-- SLIDE 2: WIREFRAME SVG --> <section class="slide" data-title="Wireframe — 1-Page Interactive Canvas"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Visual Architecture</span> <span class="lesson-pill is-sky"><span lang="ar" dir="rtl">مخطط لوحة البيانات</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Anatomy of a 1-Page Interactive Dashboard</h2> <p class="slide-sub">Every element on the Report View canvas works together when you click a filter or bar.</p> </div> <div class="grid-2-wide" style="align-items:stretch;"> <div class="wireframe-wrap"> <svg class="wireframe-svg" viewBox="0 0 720 380" role="img" aria-label="Power BI 1-page dashboard wireframe showing slicers, KPI cards, bar chart, line chart, and cross-filter arrows"> <!-- Outer Canvas --> <rect x="8" y="8" width="704" height="364" rx="18" fill="#F4F9FF" stroke="#CFE2F7" stroke-width="2.5"/> <!-- Top Title Bar --> <rect x="22" y="20" width="676" height="34" rx="10" fill="#010C2A"/> <text x="38" y="42" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">POWER BI REPORT VIEW — OVERVIEW PAGE</text> <rect x="572" y="27" width="112" height="20" rx="10" fill="#0EDBEF"/> <text x="628" y="41" text-anchor="middle" fill="#010C2A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LIVE FILTER</text> <!-- Left Slicer Column --> <rect x="22" y="66" width="136" height="292" rx="14" fill="#FFFFFF" stroke="#8ACDF8" stroke-width="2"/> <text x="36" y="90" fill="#15499F" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">SLICERS</text> <rect x="34" y="104" width="112" height="28" rx="8" fill="#E6F5FF" stroke="#1D68D4" stroke-width="1.5"/> <text x="44" y="122" fill="#010C2A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">✓ Year: 2024</text> <rect x="34" y="140" width="112" height="26" rx="8" fill="#F4F9FF" stroke="#CFE2F7"/> <text x="44" y="157" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">○ Year: 2023</text> <text x="36" y="194" fill="#15499F" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">CATEGORY</text> <rect x="34" y="206" width="112" height="28" rx="8" fill="#FFF4E3" stroke="#FC8700" stroke-width="1.5"/> <text x="44" y="224" fill="#9A4800" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">✓ Top Tier</text> <rect x="34" y="242" width="112" height="26" rx="8" fill="#F4F9FF" stroke="#CFE2F7"/> <text x="44" y="259" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">○ Standard</text> <!-- Top 3 KPI Cards --> <rect x="172" y="66" width="166" height="84" rx="14" fill="#FFFFFF" stroke="#00B4C6" stroke-width="2"/> <text x="188" y="88" fill="#005A66" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">KPI CARD 1</text> <text x="188" y="124" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">12,480</text> <text x="188" y="140" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Total Records</text> <rect x="350" y="66" width="166" height="84" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/> <text x="366" y="88" fill="#065F46" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">KPI CARD 2</text> <text x="366" y="124" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">84.6%</text> <text x="366" y="140" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Avg Score / Rate</text> <rect x="528" y="66" width="170" height="84" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/> <text x="544" y="88" fill="#5B21B6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">KPI CARD 3</text> <text x="544" y="124" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">$48.2K</text> <text x="544" y="140" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Total Value</text> <!-- Bar Chart --> <rect x="172" y="164" width="256" height="194" rx="14" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="188" y="188" fill="#010C2A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">BAR CHART (Compare Categories)</text> <!-- Bars --> <rect x="188" y="206" width="190" height="22" rx="6" fill="#1D68D4"/> <text x="386" y="221" fill="#010C2A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A</text> <rect x="188" y="238" width="142" height="22" rx="6" fill="#FC8700"/> <text x="338" y="253" fill="#9A4800" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B (Clicked!)</text> <rect x="188" y="270" width="96" height="22" rx="6" fill="#CFE2F7"/> <text x="292" y="285" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">C</text> <rect x="188" y="302" width="64" height="22" rx="6" fill="#CFE2F7"/> <text x="260" y="317" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">D</text> <!-- Line Chart --> <rect x="442" y="164" width="256" height="194" rx="14" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="458" y="188" fill="#010C2A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">LINE CHART (Trend Over Time)</text> <line x1="462" y1="322" x2="678" y2="322" stroke="#CFE2F7" stroke-width="2"/> <line x1="462" y1="214" x2="462" y2="322" stroke="#CFE2F7" stroke-width="2"/> <polyline points="468,302 508,284 548,292 588,246 628,256 670,218" fill="none" stroke="#00B4C6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/> <circle cx="588" cy="246" r="5" fill="#FC8700"/> <circle cx="670" cy="218" r="5" fill="#00B4C6"/> <text x="466" y="340" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10">Jan   Mar   May   Jul   Sep   Nov</text> <!-- Cross-filter indicator arrow --> <path d="M 332 248 C 390 248, 405 260, 442 260" fill="none" stroke="#FC8700" stroke-width="2.5" stroke-dasharray="5 4"/> <polygon points="442,260 433,255 433,265" fill="#FC8700"/> </svg> </div> <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;"> <div class="info-card is-teal"> <strong style="font-size:1rem;">1. Top Row = Instant KPI Summary</strong> <p style="font-size:0.9rem; color:var(--th-navy-2); font-weight:600;">3–4 KPI Cards answer "How are we doing overall?" in under 3 seconds.</p> </div> <div class="info-card is-sky"> <strong style="font-size:1rem;">2. Left Column = Slicers <span lang="ar" dir="rtl">(أزرار التصفية)</span></strong> <p style="font-size:0.9rem; color:var(--th-navy-2); font-weight:600;">Let users slice by Year, Region, or Category without editing formulas.</p> </div> <div class="info-card is-orange"> <strong style="font-size:1rem;">3. Cross-Filtering <span lang="ar" dir="rtl">(التصفية المتقاطعة)</span></strong> <p style="font-size:0.9rem; color:var(--th-navy-2); font-weight:600;">Clicking Bar "B" dynamically filters KPI cards and updates the Line Chart trend!</p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 13 • Visual Wireframe</span> <span>Keep 1 page clean: Slicers + KPIs + 2–3 Core Charts</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="Interactive Guide — 4 Core Visuals"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Core Visual Toolkit</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">اختيار الرسم المناسب</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-step-group> <div> <h2 class="slide-headline">Click Each Visual Type to See Its Job</h2> <p class="slide-sub">Master these 4 Power BI building blocks before touching complex custom visuals.</p> </div> <div class="step-tabs" role="tablist" aria-label="Core Power BI Visuals"> <button type="button" class="step-tab-btn" role="tab" data-step-target="v-kpi" aria-selected="true"> <span class="step-num-badge">1</span> <span>KPI Card</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="v-bar" aria-selected="false"> <span class="step-num-badge">2</span> <span>Bar / Column Chart</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="v-line" aria-selected="false"> <span class="step-num-badge">3</span> <span>Line Chart</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="v-slicer" aria-selected="false"> <span class="step-num-badge">4</span> <span>Slicer &amp; Interactions</span> </button> </div> <div class="step-panel-card" data-step-panel="v-kpi"> <div> <h3 style="font-size:1.35rem; margin-block-end:8px;">Card Visual — Single Headline Metric</h3> <ul class="bullet-list"> <li><strong>Best for:</strong> Showing one hero number (Total Goals, Total Streams, Total Revenue).</li> <li><strong>Field Well:</strong> Drag 1 numeric column or Measure into <span class="code-term">Fields</span>.</li> <li><strong>Pro Tip:</strong> Rename the label clearly (e.g., "Total Matches" instead of "Sum of match_id") and turn off unnecessary decimal places.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Live Example</span> <div style="font-family:var(--th-font-display); font-size:2.3rem; font-weight:700; color:var(--th-navy);">24,910</div> <div style="font-size:0.88rem; font-weight:700; color:var(--th-muted);">Total Tracks Analyzed • Auto-updates when any slicer is clicked</div> </div> </div> <div class="step-panel-card" data-step-panel="v-bar" hidden> <div> <h3 style="font-size:1.35rem; margin-block-end:8px;">Clustered Bar Chart — Compare Categories</h3> <ul class="bullet-list"> <li><strong>Best for:</strong> Comparing teams, genres, clubs, or countries side-by-side.</li> <li><strong>Field Well:</strong> Category in <span class="code-term">Y-axis</span> (horizontal bars fit long text!), Metric in <span class="code-term">X-axis</span>.</li> <li><strong>Pro Tip:</strong> Use the <strong>Filters pane → Top N (Top 5 or Top 10)</strong> so your chart stays readable instead of showing 80 tiny bars.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Why Horizontal Bars?</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Long category names like "FC Barcelona" or "Electronic Dance" read cleanly horizontally without tilted labels! </p> </div> </div> <div class="step-panel-card" data-step-panel="v-line" hidden> <div> <h3 style="font-size:1.35rem; margin-block-end:8px;">Line Chart — Spot Trends Over Time</h3> <ul class="bullet-list"> <li><strong>Best for:</strong> Tracking growth, drops, or seasonality across years, quarters, or months.</li> <li><strong>Field Well:</strong> Date/Year column on <span class="code-term">X-axis</span>, Metric on <span class="code-term">Y-axis</span>.</li> <li><strong>Pro Tip:</strong> Turn on <strong>Markers</strong> or subtle <strong>Data Labels</strong> at peaks so key turning points stand out immediately.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Time Rule</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Always sort the X-axis chronologically (Jan → Dec), never by value! </p> </div> </div> <div class="step-panel-card" data-step-panel="v-slicer" hidden> <div> <h3 style="font-size:1.35rem; margin-block-end:8px;">Slicers &amp; Edit Interactions <span lang="ar" dir="rtl">(التفاعل)</span></h3> <ul class="bullet-list"> <li><strong>Slicer Visual:</strong> Drop a Dimension column (e.g., <span class="code-term">dim_league[Country]</span>) to create clickable buttons or a dropdown.</li> <li><strong>Cross-Highlight vs. Cross-Filter:</strong> By default, clicking a bar <em>highlights</em> part of other bars; switching to <em>Filter</em> shows only the selected slice.</li> <li><strong>How to Change:</strong> Select source visual → <span class="code-term">Format → Edit Interactions</span> → pick Filter icon on target charts.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Star Schema Payoff</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Because you built 1-to-many relationships in Session 12, slicing a Dimension table filters the Fact table automatically! </p> </div> </div> </div> <footer class="slide-footer"> <span>Session 13 • Interactive Toolkit</span> <span>Click tabs 1–4 to inspect field wells and tips</span> </footer> </section> <!-- SLIDE 4: COPYABLE FIELD-WELL & INTERACTION CHEAT SHEET --> <section class="slide" data-title="Cheat Sheet — Visual Setup &amp; Interactions"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Power BI Recipe</span> <span class="lesson-pill is-orange"><span lang="ar" dir="rtl">دليل الإعداد السريع</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Visual Field-Mapping &amp; Cross-Filter Checklist</h2> <p class="slide-sub">Copy this setup blueprint while building your overview page in Power BI Desktop.</p> </div> <div class="grid-2" style="align-items:stretch;"> <div class="code-card"> <div class="code-card-header"> <span>powerbi_overview_blueprint.txt</span> <button type="button" class="copy-code-btn" data-copy-target="s13-blueprint-code">Copy Blueprint</button> </div> <pre><code id="s13-blueprint-code">1) KPI CARD (x2-3 at Top)
+   Fields: [Fact Metric] (e.g. Streams / Goals / Sales)
+   Format: Display Units = Auto, Decimal = 0 or 1
+
+2) CLUSTERED BAR CHART (Category Comparison)
+   Y-axis: Dimension[Category]   X-axis: [Fact Metric]
+   Filters Pane: Category -> Top N (Top 5 by Metric)
+
+3) LINE CHART (Time Trend)
+   X-axis: Date/Year (Sorted Ascending)
+   Y-axis: [Fact Metric]   Legend: Optional (Max 3 lines)
+
+4) SLICERS (Left Panel)
+   Field: Dimension[Year] / Dimension[Category]
+   Style: Slicer Settings -> Tile (Buttons) or Dropdown
+
+5) CROSS-FILTERING CHECK
+   Format -> Edit Interactions -> Set Bar Chart to FILTER</code></pre> </div> <div style="display:flex; flex-direction:column; gap:12px;"> <div class="info-card is-mint"> <strong style="font-size:1rem;">Filter vs. Highlight — What's the Difference?</strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);"> <strong>Highlight (Default on Bars):</strong> Keeps full background bars faded and lights up only the selected portion.<br> <strong>Filter (Recommended):</strong> Redraws the target chart cleanly using ONLY the selected data! </p> </div> <div class="info-card is-sky"> <strong style="font-size:1rem;">Golden Rule for Slicers <span lang="ar" dir="rtl">(قاعدة مهمة)</span></strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Always pull Slicer fields from your <strong>Dimension tables</strong> (e.g., <span class="code-term">dim_team</span>), never raw ID columns from the Fact table. </p> </div> <div class="info-card is-orange"> <strong style="font-size:1rem;">Multi-Select Tip</strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Hold <span class="code-term">Ctrl + Click</span> to select multiple bars or slicer buttons at once! </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 13 • Setup Blueprint</span> <span>Copy &amp; keep open next to Power BI Desktop</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — Live Build"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Guided Practice</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">تطبيق عملي مباشر</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Hands-On Lab: Build Your 1-Page Interactive Overview</h2> <p class="slide-sub">Share your screen in Windows Power BI Desktop and build these 3 steps live using your Track 1 dataset.</p> </div> <div class="grid-3"> <div class="info-card is-sky"> <span class="task-badge">Challenge 1</span> <h3 style="font-size:1.15rem;">Add 2 KPI Cards + 1 Slicer</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Place two headline KPI cards at the top of your canvas and add one Dimension slicer on the left. Click a slicer item and watch both KPI cards change live. </p> </div> <div class="info-card is-teal"> <span class="task-badge">Challenge 2</span> <h3 style="font-size:1.15rem;">Top-5 Bar + Time Line Chart</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Create a horizontal Bar Chart filtered to <strong>Top 5</strong> categories using the Filters pane, plus a Line Chart showing performance over time. </p> </div> <div class="info-card is-purple"> <span class="task-badge">Challenge 3</span> <h3 style="font-size:1.15rem;">Tune Cross-Filtering</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Click the #1 bar on your Bar Chart. Open <span class="code-term">Format → Edit Interactions</span> and switch the Line Chart interaction to <strong>Filter</strong> mode. </p> </div> </div> <div class="info-card is-mint" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;"> <div> <strong>Self-Check Question <span lang="ar" dir="rtl">(سؤال سريع)</span>:</strong> <span style="font-weight:600; color:var(--th-navy-2);">When you click a bar and your KPI card goes blank or doesn't change, what should you check in Model View?</span> </div> <span class="code-term">Relationship Direction &amp; Active Link</span> </div> </div> <footer class="slide-footer"> <span>Session 13 • Guided Practice</span> <span>Try every click and filter yourself!</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Weekly Mission</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div class="mission-banner"> <div> <h2 class="slide-headline" style="font-size:1.65rem;">Your Solo Mission Before Session 14</h2> <p class="slide-sub">Complete your 1-page interactive Power BI overview and test it with 3 real questions.</p> </div> <span class="lesson-pill is-orange">⏱️ 30–45 Minutes</span> </div> <div class="grid-2"> <div class="info-card"> <h3 style="font-size:1.15rem;">Build Checklist</h3> <ul class="bullet-list"> <li>Include at least <strong>3 KPI Cards</strong>, <strong>2 Charts</strong> (Bar + Line), and <strong>2 Slicers</strong> on Page 1.</li> <li>Give every visual a clear, human-readable title (no raw column names like <span class="code-term">sum_val_usd</span>).</li> <li>Verify cross-filtering works smoothly across all visuals (remember to save your <span class="code-term">.pbix</span> file!).</li> </ul> </div> <div class="info-card is-sky"> <h3 style="font-size:1.15rem;">3 Insights to Present Next Week</h3> <ul class="bullet-list"> <li><strong>Insight 1:</strong> Which category ranks #1 overall, and what is its share?</li> <li><strong>Insight 2:</strong> Use a slicer to isolate one year/segment — what changed?</li> <li><strong>Insight 3:</strong> Spot one clear peak or drop on your Line Chart and explain why.</li> </ul> </div> </div> <div class="info-card is-teal" style="text-align:center;"> <p style="font-weight:700; color:var(--th-teal-text);">
+            Next Session Preview: We'll upgrade these visuals with custom <strong>DAX Measures</strong> (<span class="code-term">SUM</span>, <span class="code-term">AVERAGE</span>, <span class="code-term">CALCULATE</span>) in Session 14! <span lang="ar" dir="rtl">جاهز للمعادلات!</span> </p> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_13_core_visuals">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Add KPI cards, a bar/line chart, and working slicers</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Test cross-filtering between visuals on your page</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Save your .pbix file and note 3 insights to share</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 13 • Weekly Mission</span> <span>Save your .pbix project and bring 3 insights next week</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-mint">Quick Check Quiz</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-quiz> <div> <h2 class="slide-headline">Quick Check: Cross-Filtering Behavior</h2> <p class="slide-sub" style="margin-block-start:6px;">
+            You click <strong>"Premier League"</strong> on a Bar Chart, and a neighboring chart dims the other values instead of filtering them out completely. How do you switch it to full filtering? </p> </div> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="Deleting the slicer won't change how two charts interact with each other."> <span class="quiz-letter">A</span> <span>Delete all Slicers from the page</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Spot on! Format → Edit Interactions lets you switch each target visual between Highlight, Filter, or None."> <span class="quiz-letter">B</span> <span>Use Format → Edit Interactions and choose Filter</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Converting to a pie chart makes comparison harder and still uses default interactions."> <span class="quiz-letter">C</span> <span>Convert the Bar Chart into a Pie Chart</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Re-importing the CSV resets your visuals and doesn't change interaction mode."> <span class="quiz-letter">D</span> <span>Re-import the CSV file in Power Query</span> </button> </div> <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> <footer class="slide-footer"> <span>Session 13 • Quick Check</span> <span>Great work! Head back to the Hub or jump to Session 14</span> </footer> </section> </main> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide" title="Previous slide (Left Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m15 18-6-6 6-6"/> </svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide" title="Next slide (Right Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m9 18 6-6-6-6"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false" title="Slide overview (O)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="3" y="3" width="7" height="7" rx="1.5"/> <rect x="14" y="3" width="7" height="7" rx="1.5"/> <rect x="3" y="14" width="7" height="7" rx="1.5"/> <rect x="14" y="14" width="7" height="7" rx="1.5"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/> </svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overview-title"> <div class="overview-panel"> <div class="overview-head"> <h2 id="overview-title" style="font-size:1.35rem;">
+          Session 13 Overview <span lang="ar" dir="rtl" style="font-size:1rem; color:var(--th-cobalt-text);">نظرة عامة</span> </h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"> <path d="M18 6 6 18M6 6l12 12"/> </svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

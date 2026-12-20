@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 15: Dashboard Design &amp; Storytelling | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ar-tag {
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .hero-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-start: 4px;
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hero-point-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-surface-purple);
+      color: var(--th-purple-text);
+      border: 1.5px solid #C4B5FD;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--th-font-display);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .wireframe-wrap {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wireframe-svg {
+      inline-size: 100%;
+      max-block-size: 325px;
+      height: auto;
+    }
+
+    .step-panel-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .step-panel-card[hidden] {
+      display: none;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--th-navy-2);
+    }
+
+    .mini-box {
+      background: var(--th-canvas);
+      border: 2px dashed var(--th-sky);
+      border-radius: var(--th-radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .task-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    .mission-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #E0F9FB 0%, #FFF4E3 100%);
+      border: 2px solid var(--th-teal);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 18px;
+    }
+
+    .code-card pre {
+      font-size: 0.79rem;
+      line-height: 1.44;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 900px) {
+      .step-panel-card, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <main class="deck-stage" aria-label="Session 15 Slides: Dashboard Design and Storytelling"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Cover — Dashboard Design &amp; Storytelling"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Track 2 • Session 15 <span class="ar-tag" lang="ar" dir="rtl">• المسار الثاني</span></span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">تصميم لوحة البيانات وسرد القصة</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">
+            ← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span> </a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex; flex-direction:column; gap:12px;"> <span class="lesson-pill is-orange" style="align-self:flex-start;">🎨 Visual Polish &amp; UX • Core Concept</span> <h1 class="slide-headline" style="font-size:clamp(1.85rem, 3vw, 2.55rem);">
+              Dashboard Design &amp; Storytelling </h1> <p class="slide-sub">
+              Transform working charts into an executive-grade story using <span class="code-term">Layout Hierarchy</span>, <span class="code-term">Color Restraint</span>, <span class="code-term">Tooltips</span>, and <span class="code-term">Drill-Through</span>. </p> <div class="hero-list"> <div class="hero-point"> <span class="hero-point-num">1</span> <span>Guide the viewer's eye with Z-pattern layout &amp; clean spacing</span> </div> <div class="hero-point"> <span class="hero-point-num">2</span> <span>Replace rainbow charts with intentional 2-color restraint</span> </div> <div class="hero-point"> <span class="hero-point-num">3</span> <span>Add custom hover Tooltips &amp; Drill-Through detail pages</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 15 • Dashboard Design &amp; Storytelling</span> <span>Use ← → arrows or bottom bar • Press <strong>O</strong> for overview</span> </footer> </section> <!-- SLIDE 2: Z-PATTERN HIERARCHY & COLOR RESTRAINT SVG --> <section class="slide" data-title="Wireframe — Z-Pattern Hierarchy &amp; Color Restraint"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Visual Hierarchy</span> <span class="lesson-pill is-sky"><span lang="ar" dir="rtl">التسلسل البصري وتناسق الألوان</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">The Z-Pattern Layout &amp; 60-30-10 Color Rule</h2> <p class="slide-sub">Great dashboards read like a newspaper: headline numbers first, key trends next, details on demand.</p> </div> <div class="grid-2-wide" style="align-items:stretch;"> <div class="wireframe-wrap"> <svg class="wireframe-svg" viewBox="0 0 720 370" role="img" aria-label="Dashboard Z-pattern reading flow wireframe and restrained color palette swatches"> <rect x="8" y="8" width="704" height="354" rx="18" fill="#F4F9FF" stroke="#CFE2F7" stroke-width="2.5"/> <!-- Zone 1: Header & Filters --> <rect x="24" y="22" width="672" height="44" rx="10" fill="#010C2A"/> <text x="40" y="49" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">1. EXECUTIVE TITLE + TOP SLICERS</text> <rect x="498" y="31" width="84" height="26" rx="7" fill="#1E2942" stroke="#8ACDF8"/> <text x="540" y="48" text-anchor="middle" fill="#8ACDF8" font-family="JetBrains Mono, monospace" font-size="11">Season ▾</text> <rect x="592" y="31" width="90" height="26" rx="7" fill="#1E2942" stroke="#8ACDF8"/> <text x="637" y="48" text-anchor="middle" fill="#8ACDF8" font-family="JetBrains Mono, monospace" font-size="11">Region ▾</text> <!-- Zone 2: KPI Strip --> <rect x="24" y="78" width="214" height="72" rx="12" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="40" y="102" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">2A. PRIMARY KPI</text> <text x="40" y="134" fill="#1D68D4" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">$1.42M</text> <rect x="253" y="78" width="214" height="72" rx="12" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="269" y="102" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">2B. GROWTH RATE</text> <text x="269" y="134" fill="#10B981" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">+18.4%</text> <rect x="482" y="78" width="214" height="72" rx="12" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="498" y="102" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">2C. TOP SEGMENT</text> <text x="498" y="134" fill="#FC8700" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">Mobile (62%)</text> <!-- Zone 3: Story Charts --> <rect x="24" y="164" width="330" height="140" rx="12" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="40" y="186" fill="#010C2A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">3A. INSIGHT TITLE: "Q4 Led 42% of Growth"</text> <rect x="40" y="202" width="230" height="18" rx="5" fill="#1D68D4"/> <rect x="40" y="228" width="160" height="18" rx="5" fill="#94A3B8"/> <rect x="40" y="254" width="120" height="18" rx="5" fill="#CBD5E1"/> <text x="40" y="292" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Accent #1 highlights only the winner bar!</text> <rect x="366" y="164" width="330" height="140" rx="12" fill="#FFFFFF" stroke="#CFE2F7" stroke-width="2"/> <text x="382" y="186" fill="#010C2A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">3B. HOVER TOOLTIP + DRILL-THROUGH</text> <polyline points="388,268 446,244 504,256 562,216 620,224 672,196" fill="none" stroke="#1D68D4" stroke-width="3.5" stroke-linecap="round"/> <rect x="492" y="218" width="152" height="62" rx="10" fill="#010C2A"/> <text x="504" y="238" fill="#0EDBEF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">Custom Tooltip</text> <text x="504" y="254" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Orders: 1,240</text> <text x="504" y="269" fill="#FFB703" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Right-click → Drill</text> <!-- Z-Path Overlay Arrows --> <path d="M 88 114 L 580 114 L 180 232 L 540 232" fill="none" stroke="#FC8700" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.72"/> <!-- Color Swatch Legend Bar --> <rect x="24" y="316" width="672" height="36" rx="10" fill="#FFFFFF" stroke="#CFE2F7"/> <text x="38" y="338" fill="#010C2A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">60-30-10 COLOR RULE:</text> <rect x="200" y="325" width="18" height="18" rx="4" fill="#F4F9FF" stroke="#CBD5E1"/> <text x="224" y="338" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">60% Neutral Canvas</text> <rect x="360" y="325" width="18" height="18" rx="4" fill="#1D68D4"/> <text x="384" y="338" fill="#15499F" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">30% Brand Blue</text> <rect x="505" y="325" width="18" height="18" rx="4" fill="#FC8700"/> <text x="529" y="338" fill="#9A4800" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">10% Spotlight Accent</text> </svg> </div> <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;"> <div class="info-card is-sky"> <strong style="font-size:1rem;">Kill the Rainbow!</strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Using 8 random colors on bars confuses the eye. Use muted gray/blue for context, and save bright orange/teal for the insight! </p> </div> <div class="info-card is-mint"> <strong style="font-size:1rem;">Write Action Titles <span lang="ar" dir="rtl">(عناوين واضحة)</span></strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Swap generic titles like <em>"Sales by Month"</em> for story titles like <em>"Sales Peaked 34% in November"</em>. </p> </div> <div class="info-card is-orange"> <strong style="font-size:1rem;">Declutter Chrome</strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Turn off redundant X/Y axis titles when the chart title and data labels already tell the unit clearly. </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 15 • Layout &amp; Color</span> <span>Summary at top • Trends in middle • Details via hover or drill-through</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="Interactive Guide — 4 Storytelling Upgrades"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Design &amp; UX Toolkit</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">التلميحات والتفاصيل</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-step-group> <div> <h2 class="slide-headline">4 Upgrades That Separate Beginners from Pros</h2> <p class="slide-sub">Click each tab to see how to implement layout polish, color restraint, tooltips, and drill-through.</p> </div> <div class="step-tabs" role="tablist" aria-label="Dashboard Design Upgrades"> <button type="button" class="step-tab-btn" role="tab" data-step-target="des-grid" aria-selected="true"> <span class="step-num-badge">1</span> <span>Layout &amp; Alignment</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="des-color" aria-selected="false"> <span class="step-num-badge">2</span> <span>Color Restraint</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="des-tip" aria-selected="false"> <span class="step-num-badge">3</span> <span>Custom Tooltips</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="des-drill" aria-selected="false"> <span class="step-num-badge">4</span> <span>Drill-Through Pages</span> </button> </div> <div class="step-panel-card" data-step-panel="des-grid"> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Grid Alignment &amp; White Space</h3> <ul class="bullet-list"> <li>Turn on <span class="code-term">View → Snap to grid</span> and <span class="code-term">Gridlines</span> in Power BI Desktop.</li> <li>Select multiple cards → <span class="code-term">Format → Align → Distribute horizontally</span> for equal gaps.</li> <li>Give every card a subtle border + rounded corners (8–12px) on a light neutral canvas (<span class="code-term">#F4F9FF</span>).</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Whitespace Rule</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Aim for 4–6 visuals max per page. If a page feels crowded, move deep tables to a Drill-Through page! </p> </div> </div> <div class="step-panel-card" data-step-panel="des-color" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Intentional Color Restraint</h3> <ul class="bullet-list"> <li>Pick <strong>1 primary color</strong> (e.g., Navy/Cobalt) for standard bars &amp; lines.</li> <li>Pick <strong>1 spotlight color</strong> (e.g., Amber/Orange or Mint) to call out #1 performers, targets, or alerts.</li> <li>Use <span class="code-term">Conditional Formatting (fx)</span> on bar colors or KPI font color so values above target turn green automatically!</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Avoid Visual Noise</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Never use red/green next to each other unless meaning "Bad vs. Good" — and always pair color with clear labels! </p> </div> </div> <div class="step-panel-card" data-step-panel="des-tip" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Custom Report-Page Tooltips <span lang="ar" dir="rtl">(التلميحات)</span></h3> <ul class="bullet-list"> <li>Quick Tooltip: Drag extra Measures into the <span class="code-term">Tooltips</span> field well of any chart!</li> <li>Report-Page Tooltip: Create a small page → <span class="code-term">Page information → Allow use as tooltip</span> → set Canvas size to <strong>Tooltip</strong>.</li> <li>On your main chart: <span class="code-term">Format → General → Tooltips → Page</span> and pick your custom tooltip page!</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Why Stakeholders Love It</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Keeps the main page ultra-clean while revealing rich breakdown stats on hover! </p> </div> </div> <div class="step-panel-card" data-step-panel="des-drill" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Drill-Through Detail Pages</h3> <ul class="bullet-list"> <li>Create a second page (e.g., <strong>Team Deep-Dive</strong> or <strong>Category Details</strong>).</li> <li>Drag the key Dimension field (e.g., <span class="code-term">dim_team[team_name]</span>) into the <strong>Drill through</strong> well in Visualizations.</li> <li>Power BI automatically adds a <strong>← Back button</strong>! Right-click any bar on Page 1 → <span class="code-term">Drill through</span> to jump straight in.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Storytelling Flow</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Overview Page ("What happened?") → Right-click Drill-Through ("Why did it happen for THIS item?"). </p> </div> </div> </div> <footer class="slide-footer"> <span>Session 15 • Design Upgrades</span> <span>Click tabs 1–4 to inspect each polish technique</span> </footer> </section> <!-- SLIDE 4: COPYABLE DESIGN & QA CHECKLIST CARD --> <section class="slide" data-title="Checklist — Visual Polish &amp; Storytelling QA"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Design QA Checklist</span> <span class="lesson-pill is-orange"><span lang="ar" dir="rtl">قائمة فحص الجودة</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Executive Dashboard Polish Checklist</h2> <p class="slide-sub">Copy this 10-point design audit to check your Power BI file before your Session 16 demo.</p> </div> <div class="grid-2" style="align-items:stretch;"> <div class="code-card"> <div class="code-card-header"> <span>dashboard_polish_checklist.md</span> <button type="button" class="copy-code-btn" data-copy-target="s15-checklist-code">Copy Checklist</button> </div> <pre><code id="s15-checklist-code">[ ] 1. Clear Header: Dashboard title + last data refresh/scope
+[ ] 2. Z-Pattern: Slicers/KPIs at top, key charts middle, details bottom
+[ ] 3. Grid Alignment: Snap-to-grid ON, equal padding &amp; card radii
+[ ] 4. Color Restraint: 1 neutral base + 1 brand color + 1 accent
+[ ] 5. Insight Titles: Every chart title states the key takeaway
+[ ] 6. Clean Numbers: Commas, units ($/K/%), no raw column names
+[ ] 7. Decluttered Axes: Remove duplicate legends &amp; heavy gridlines
+[ ] 8. Tooltips: Hover shows 2-3 helpful extra context metrics
+[ ] 9. Drill-Through: Right-click detail page works + Back button tested
+[ ] 10. 5-Second Test: Can a viewer spot the #1 insight in 5 seconds?</code></pre> </div> <div style="display:flex; flex-direction:column; gap:12px;"> <div class="info-card is-mint"> <strong style="font-size:1rem;">Before vs. After Title Example</strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                ❌ <em>"Sum of goals by season"</em><br>
+                ✅ <em>"Goals Scored Rose 22% Over the Last 3 Seasons"</em> </p> </div> <div class="info-card is-sky"> <strong style="font-size:1rem;">Dynamic Title Bonus Tip</strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                On your Drill-Through page, create a Measure using <span class="code-term">SELECTEDVALUE(dim[Name])</span> and bind it to the header's <span class="code-term">fx</span> title! </p> </div> <div class="info-card is-purple"> <strong style="font-size:1rem;">Power BI Theme JSON <span lang="ar" dir="rtl">(توحيد الألوان)</span></strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                Use <span class="code-term">View → Themes → Customize current theme</span> to lock your font family, card shadows, and 2-color palette across every page at once! </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 15 • Polish Checklist</span> <span>Run all 10 checks on Page 1 and your Drill-Through page</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — Polish &amp; Drill-Through"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Guided Practice</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">تطبيق عملي مباشر</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Hands-On Lab: Transform Your Dashboard into Portfolio Quality</h2> <p class="slide-sub">Apply these 3 live design upgrades to your existing <span class="code-term">.pbix</span> dashboard.</p> </div> <div class="grid-3"> <div class="info-card is-sky"> <span class="task-badge">Upgrade 1</span> <h3 style="font-size:1.15rem;">Align &amp; Restrain Colors</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Turn on <span class="code-term">Snap to grid</span>, align your KPI cards evenly, apply a subtle canvas background, and limit charts to 1 brand color + 1 spotlight accent. </p> </div> <div class="info-card is-teal"> <span class="task-badge">Upgrade 2</span> <h3 style="font-size:1.15rem;">Rewrite Titles + Tooltips</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Update 2 chart titles into clear insight statements, and add at least 2 extra DAX Measures into the <span class="code-term">Tooltips</span> field well of your main chart. </p> </div> <div class="info-card is-purple"> <span class="task-badge">Upgrade 3</span> <h3 style="font-size:1.15rem;">Build 1 Drill-Through Page</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Add a <strong>Detail View</strong> page with a breakdown table &amp; chart, drop a Dimension field into the Drill-through well, and test right-click + the Back button. </p> </div> </div> <div class="info-card is-mint" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;"> <div> <strong>5-Second Critique <span lang="ar" dir="rtl">(اختبار 5 ثوانٍ)</span>:</strong> <span style="font-weight:600; color:var(--th-navy-2);">Look at your screen from arm's length — which single number or insight grabs your eye first?</span> </div> <span class="code-term">If everything is bold, nothing is bold!</span> </div> </div> <footer class="slide-footer"> <span>Session 15 • Guided Practice</span> <span>Keep every detail page clean with a working ← Back button</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Weekly Mission</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div class="mission-banner"> <div> <h2 class="slide-headline" style="font-size:1.65rem;">Your Solo Mission Before Capstone Week (Session 16)</h2> <p class="slide-sub">Finalize your visual polish and prepare your 3-minute live interactive walkthrough story.</p> </div> <span class="lesson-pill is-orange">⏱️ 30–45 Minutes</span> </div> <div class="grid-2"> <div class="info-card"> <h3 style="font-size:1.15rem;">Final Polish Tasks</h3> <ul class="bullet-list"> <li>Complete all <strong>10 items</strong> on the Executive Dashboard Polish Checklist.</li> <li>Double-check every Slicer, Tooltip, and Drill-Through navigation path for broken visuals.</li> <li>Ensure your Drill-Through page uses a clean title and a clear <strong>Back</strong> button.</li> </ul> </div> <div class="info-card is-sky"> <h3 style="font-size:1.15rem;">Prep Your Demo Story</h3> <ul class="bullet-list"> <li>Write down <strong>1 business question</strong> your dashboard answers immediately.</li> <li>Pick <strong>2 live clicks</strong> you will demonstrate next week (1 Slicer + 1 Drill-Through).</li> <li>Summarize <strong>3 clear takeaways</strong> backed by your DAX numbers!</li> </ul> </div> </div> <div class="info-card is-teal" style="text-align:center;"> <p style="font-weight:700; color:var(--th-teal-text);">
+            Next Session Preview: <strong>Session 16 — Power BI Capstone &amp; Live Demo!</strong> Show off your finished interactive dashboard! <span lang="ar" dir="rtl">مشروع التخرج النهائي!</span> </p> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_15_dashboard_design">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Align visuals in a clean Z-pattern grid with color restraint</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Add insight-driven titles and helpful tooltips</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Verify drill-through navigation works smoothly</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 15 • Weekly Mission</span> <span>Save your polished .pbix file for next week's Capstone Demo</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-mint">Quick Check Quiz</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-quiz> <div> <h2 class="slide-headline">Quick Check: Storytelling &amp; Visual Restraint</h2> <p class="slide-sub" style="margin-block-start:6px;">
+            Your Bar Chart has 6 categories and you want viewers to understand the key takeaway immediately without reading every number. What is the best design choice? </p> </div> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="Six bright neon colors create visual fatigue and make it unclear which bar matters most."> <span class="quiz-letter">A</span> <span>Give every bar a different bright neon color</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="3D pie effects distort proportions and hide small differences between categories."> <span class="quiz-letter">B</span> <span>Switch to a 3D Pie Chart with heavy gridlines</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Yes! Using a neutral/base color for context, 1 accent color for the top bar, and an insight-driven title tells the story in 5 seconds."> <span class="quiz-letter">C</span> <span>Use 1 accent color for the #1 bar, muted tone for the rest, and an insight title</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Hiding all titles and tooltips removes context and leaves the viewer guessing."> <span class="quiz-letter">D</span> <span>Remove the chart title and disable all tooltips</span> </button> </div> <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> <footer class="slide-footer"> <span>Session 15 • Quick Check</span> <span>One session left — get ready for Session 16 Capstone &amp; Demo!</span> </footer> </section> </main> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide" title="Previous slide (Left Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m15 18-6-6 6-6"/> </svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide" title="Next slide (Right Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m9 18 6-6-6-6"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false" title="Slide overview (O)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="3" y="3" width="7" height="7" rx="1.5"/> <rect x="14" y="3" width="7" height="7" rx="1.5"/> <rect x="3" y="14" width="7" height="7" rx="1.5"/> <rect x="14" y="14" width="7" height="7" rx="1.5"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/> </svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overview-title"> <div class="overview-panel"> <div class="overview-head"> <h2 id="overview-title" style="font-size:1.35rem;">
+          Session 15 Overview <span lang="ar" dir="rtl" style="font-size:1rem; color:var(--th-cobalt-text);">نظرة عامة</span> </h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"> <path d="M18 6 6 18M6 6l12 12"/> </svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

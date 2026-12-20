@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 16: Power BI Capstone &amp; Demo | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ar-tag {
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .hero-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-start: 4px;
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hero-point-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+      border: 1.5px solid var(--th-amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--th-font-display);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .wireframe-wrap {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wireframe-svg {
+      inline-size: 100%;
+      max-block-size: 325px;
+      height: auto;
+    }
+
+    .step-panel-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .step-panel-card[hidden] {
+      display: none;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--th-navy-2);
+    }
+
+    .mini-box {
+      background: var(--th-canvas);
+      border: 2px dashed var(--th-amber);
+      border-radius: var(--th-radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .task-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--th-orange-text);
+      background: var(--th-surface-orange);
+      border: 1px solid var(--th-amber);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    .mission-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #FFF4E3 0%, #E7FBF3 100%);
+      border: 2px solid var(--th-amber);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 18px;
+    }
+
+    .code-card pre {
+      font-size: 0.79rem;
+      line-height: 1.44;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 900px) {
+      .step-panel-card, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <main class="deck-stage" aria-label="Session 16 Slides: Power BI Capstone and Live Demo"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Cover — Power BI Capstone &amp; Live Demo"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">🏆 Capstone • Session 16 <span class="ar-tag" lang="ar" dir="rtl">• مشروع التخرج النهائي</span></span> <span class="lesson-pill is-mint"><span lang="ar" dir="rtl">العرض التفاعلي المباشر</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">
+            ← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span> </a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex; flex-direction:column; gap:12px;"> <span class="lesson-pill is-purple" style="align-self:flex-start;">🎓 Track 2 Finale • Portfolio Deliverable #2</span> <h1 class="slide-headline" style="font-size:clamp(1.85rem, 3vw, 2.55rem);">
+              Power BI Capstone &amp; Live Demo </h1> <p class="slide-sub">
+              Bring together your entire 17-session journey — from cleaned Track 1 CSVs to a polished Star Schema, <span class="code-term">DAX Measures</span>, and a live interactive executive walkthrough! </p> <div class="hero-list"> <div class="hero-point"> <span class="hero-point-num">1</span> <span>Verify your end-to-end Power BI model, visuals, &amp; drill-through</span> </div> <div class="hero-point"> <span class="hero-point-num">2</span> <span>Deliver a 5-minute live interactive dashboard walkthrough</span> </div> <div class="hero-point"> <span class="hero-point-num">3</span> <span>Publish your Capstone showcase notes to your GitHub portfolio</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 16 • Power BI Capstone &amp; Live Demo</span> <span>Use ← → arrows or bottom bar • Press <strong>O</strong> for overview</span> </footer> </section> <!-- SLIDE 2: END-TO-END ARCHITECTURE & DEMO FLOW SVG --> <section class="slide" data-title="Architecture — End-to-End Capstone Pipeline"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">End-to-End Pipeline</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">رحلة المشروع المتكامل</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">From Raw CSV to Live Interactive Executive Demo</h2> <p class="slide-sub">Look at every layer of engineering and storytelling inside your finished Power BI Capstone.</p> </div> <div class="wireframe-wrap"> <svg class="wireframe-svg" viewBox="0 0 960 280" role="img" aria-label="End-to-end 5-stage capstone pipeline from Python cleaned CSV to Power Query, Star Schema, DAX Dashboard, and Live Interactive Demo"> <rect x="6" y="6" width="948" height="268" rx="18" fill="#F4F9FF" stroke="#CFE2F7" stroke-width="2.5"/> <!-- Stage 1 --> <rect x="24" y="42" width="156" height="196" rx="14" fill="#E6F5FF" stroke="#1D68D4" stroke-width="2"/> <text x="102" y="70" text-anchor="middle" fill="#15499F" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">1. TRACK 1 PYTHON</text> <text x="102" y="104" text-anchor="middle" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">Cleaned CSV</text> <text x="102" y="134" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Pandas EDA &amp;</text> <text x="102" y="150" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">feature columns</text> <rect x="44" y="182" width="116" height="28" rx="8" fill="#FFFFFF" stroke="#8ACDF8"/> <text x="102" y="200" text-anchor="middle" fill="#15499F" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Sessions 01–10</text> <!-- Arrow --> <line x1="184" y1="140" x2="206" y2="140" stroke="#1D68D4" stroke-width="3"/> <polygon points="212,140 202,134 202,146" fill="#1D68D4"/> <!-- Stage 2 --> <rect x="216" y="42" width="156" height="196" rx="14" fill="#E0F9FB" stroke="#00B4C6" stroke-width="2"/> <text x="294" y="70" text-anchor="middle" fill="#005A66" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">2. POWER QUERY</text> <text x="294" y="104" text-anchor="middle" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">Type &amp; Shape</text> <text x="294" y="134" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Trim, split, &amp;</text> <text x="294" y="150" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Fact/Dim prep</text> <rect x="236" y="182" width="116" height="28" rx="8" fill="#FFFFFF" stroke="#00B4C6"/> <text x="294" y="200" text-anchor="middle" fill="#005A66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Session 11</text> <!-- Arrow --> <line x1="376" y1="140" x2="398" y2="140" stroke="#00B4C6" stroke-width="3"/> <polygon points="404,140 394,134 394,146" fill="#00B4C6"/> <!-- Stage 3 --> <rect x="408" y="42" width="156" height="196" rx="14" fill="#F3EEFF" stroke="#7C3AED" stroke-width="2"/> <text x="486" y="70" text-anchor="middle" fill="#5B21B6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">3. STAR SCHEMA</text> <text x="486" y="104" text-anchor="middle" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">1-to-Many</text> <text x="486" y="134" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Model View links</text> <text x="486" y="150" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">&amp; DAX Measures</text> <rect x="428" y="182" width="116" height="28" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/> <text x="486" y="200" text-anchor="middle" fill="#5B21B6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Sessions 12 &amp; 14</text> <!-- Arrow --> <line x1="568" y1="140" x2="590" y2="140" stroke="#7C3AED" stroke-width="3"/> <polygon points="596,140 586,134 586,146" fill="#7C3AED"/> <!-- Stage 4 --> <rect x="600" y="42" width="156" height="196" rx="14" fill="#FFF4E3" stroke="#FC8700" stroke-width="2"/> <text x="678" y="70" text-anchor="middle" fill="#9A4800" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">4. INTERACTIVE UX</text> <text x="678" y="104" text-anchor="middle" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">Polished Pages</text> <text x="678" y="134" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">KPIs, Slicers,</text> <text x="678" y="150" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Tooltips &amp; Drill</text> <rect x="620" y="182" width="116" height="28" rx="8" fill="#FFFFFF" stroke="#FFB703"/> <text x="678" y="200" text-anchor="middle" fill="#9A4800" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Sessions 13 &amp; 15</text> <!-- Arrow --> <line x1="760" y1="140" x2="782" y2="140" stroke="#10B981" stroke-width="3"/> <polygon points="788,140 778,134 778,146" fill="#10B981"/> <!-- Stage 5 --> <rect x="792" y="42" width="144" height="196" rx="14" fill="#E7FBF3" stroke="#10B981" stroke-width="2.5"/> <text x="864" y="70" text-anchor="middle" fill="#065F46" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">5. LIVE DEMO</text> <text x="864" y="104" text-anchor="middle" fill="#010C2A" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">Showcase!</text> <text x="864" y="134" text-anchor="middle" fill="#065F46" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Live walkthrough</text> <text x="864" y="150" text-anchor="middle" fill="#065F46" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">&amp; Portfolio Hub</text> <rect x="808" y="182" width="112" height="28" rx="8" fill="#10B981"/> <text x="864" y="200" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Session 16 🏆</text> </svg> </div> <div class="grid-3"> <div class="info-card is-sky"> <strong>Live &gt; Static</strong> <p style="font-size:0.88rem; font-weight:600; color:var(--th-navy-2);">
+              A Power BI dashboard shines when you click slicers live to answer real questions in real time! </p> </div> <div class="info-card is-mint"> <strong>2 Portfolio Projects</strong> <p style="font-size:0.88rem; font-weight:600; color:var(--th-navy-2);">
+              Pair your Track 1 GitHub EDA repository with this interactive Power BI Executive Dashboard. </p> </div> <div class="info-card is-orange"> <strong>Business Language <span lang="ar" dir="rtl">(لغة الأعمال)</span></strong> <p style="font-size:0.88rem; font-weight:600; color:var(--th-navy-2);">
+              Speak about decisions, trends, and impact — not just clicks or menu names! </p> </div> </div> </div> <footer class="slide-footer"> <span>Session 16 • End-to-End Capstone</span> <span>Python Cleaning + Power Query + Star Schema + DAX + Storytelling</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS — LIVE DEMO PLAYBOOK --> <section class="slide" data-title="Interactive Guide — 5-Minute Live Demo Playbook"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Live Walkthrough Playbook</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">خطة العرض المباشر</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-step-group> <div> <h2 class="slide-headline">The 5-Minute Live Interactive Demo Playbook</h2> <p class="slide-sub">Click through all 4 acts to structure your live Power BI Desktop screen-share walkthrough.</p> </div> <div class="step-tabs" role="tablist" aria-label="Live Demo Acts"> <button type="button" class="step-tab-btn" role="tab" data-step-target="demo-1" aria-selected="true"> <span class="step-num-badge">1</span> <span>Hook (0:00–1:00)</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="demo-2" aria-selected="false"> <span class="step-num-badge">2</span> <span>Headline KPIs (1:00–2:30)</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="demo-3" aria-selected="false"> <span class="step-num-badge">3</span> <span>Live Proof (2:30–4:00)</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="demo-4" aria-selected="false"> <span class="step-num-badge">4</span> <span>Takeaways (4:00–5:00)</span> </button> </div> <div class="step-panel-card" data-step-panel="demo-1"> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Act 1: Hook &amp; Business Question</h3> <ul class="bullet-list"> <li>Start on your clean Overview page with <strong>all slicers reset</strong> to the full dataset.</li> <li>State in 2 sentences: <em>"I analyzed [X records] from [dataset] to find out [key question]."</em></li> <li>Briefly mention how you cleaned the raw data in Python/Pandas before modeling it in Power BI.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Presenter Tip</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Hide the Filters/Fields panes on the right (<span class="code-term">Collapse panes</span>) so your dashboard fills the screen cleanly! </p> </div> </div> <div class="step-panel-card" data-step-panel="demo-2" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Act 2: Walk the Z-Pattern KPIs &amp; Main Trend</h3> <ul class="bullet-list"> <li>Read your top KPI cards first to anchor the audience in scale (total count, average, % share).</li> <li>Point to your #1 Bar Chart and Line Chart insight titles — explain the overall pattern before touching filters.</li> <li>Hover over a peak data point to reveal your <strong>custom Tooltip</strong> naturally.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Pace Check</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Move your mouse slowly and deliberately so viewers can follow what you're pointing at! </p> </div> </div> <div class="step-panel-card" data-step-panel="demo-3" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Act 3: Live Interactive Clicks &amp; Drill-Through</h3> <ul class="bullet-list"> <li>Click 1–2 Slicers to prove how your <strong>DAX Measures</strong> recalculate in real time.</li> <li>Click a winning Bar to cross-filter neighboring visuals and highlight a surprising contrast.</li> <li>Right-click that item → <strong>Drill through</strong> to your Detail View page, then click <strong>← Back</strong> cleanly!</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Wow Moment</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Live interactivity proves your Star Schema and <span class="code-term">CALCULATE</span> measures actually work! </p> </div> </div> <div class="step-panel-card" data-step-panel="demo-4" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Act 4: 3 Data-Backed Takeaways &amp; Wrap-Up</h3> <ul class="bullet-list"> <li>Close with 3 crisp takeaways: <em>1) Top performer, 2) Key trend/shift, 3) Actionable recommendation.</em></li> <li>Invite questions — and answer them <strong>live on the dashboard</strong> using your slicers!</li> <li>Thank your audience and share your GitHub portfolio link!</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Strong Finish</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Never end with "So yeah, that's my dashboard." End with your #1 insight and next recommendation! </p> </div> </div> </div> <footer class="slide-footer"> <span>Session 16 • Live Walkthrough Playbook</span> <span>Click tabs 1–4 to rehearse each minute of your demo</span> </footer> </section> <!-- SLIDE 4: COPYABLE PORTFOLIO README & DEMO SCRIPT --> <section class="slide" data-title="Portfolio Showcase — Copyable README &amp; Script"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Portfolio Showcase</span> <span class="lesson-pill is-orange"><span lang="ar" dir="rtl">توثيق معرض الأعمال</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Portfolio Showcase Template (GitHub + Live Demo)</h2> <p class="slide-sub">Copy this Markdown showcase block into your GitHub portfolio to present your Power BI Capstone professionally.</p> </div> <div class="grid-2" style="align-items:stretch;"> <div class="code-card"> <div class="code-card-header"> <span>POWERBI_CAPSTONE_README.md</span> <button type="button" class="copy-code-btn" data-copy-target="s16-readme-code">Copy Template</button> </div> <pre><code id="s16-readme-code">## Interactive Power BI Executive Dashboard
+**Dataset:** [Dataset Name] (Cleaned in Python &amp; Modeled in Power BI)
+**Tools:** Power Query, Star Schema, DAX, Power BI Desktop
+
+### Data Model &amp; DAX Highlights
+- **Star Schema:** 1 Fact table linked (1:*) to Dimension tables
+- **Key DAX Measures:** Total Records, Avg Metric, CALCULATE()
+  segment KPIs, and safe DIVIDE() percentage ratios
+- **Interactivity:** Slicers, Cross-Filtering, Tooltips, Drill-Through
+
+### 3 Executive Takeaways
+1. **[Top Insight]:** [Category] drove [X%] of total performance.
+2. **[Trend Insight]:** [Metric] shifted by [Y%] between [Years].
+3. **[Actionable Next Step]:** Focus on [Segment] for highest impact.</code></pre> </div> <div style="display:flex; flex-direction:column; gap:12px;"> <div class="info-card is-mint"> <strong style="font-size:1rem;">Pre-Demo Canvas Reset Check</strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                Before presenting live: clear all Slicers, switch back to Page 1 (Overview), collapse side panes, and verify every number renders cleanly. </p> </div> <div class="info-card is-sky"> <strong style="font-size:1rem;">Showcase Your Full Stack <span lang="ar" dir="rtl">(المهارات)</span></strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                Employers love seeing the connection: <strong>Python/Pandas cleaning (Track 1)</strong> feeding a <strong>Star Schema + DAX dashboard (Track 2)</strong>! </p> </div> <div class="info-card is-orange"> <strong style="font-size:1rem;">Live Q&amp;A Superpower</strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                When asked a follow-up question, say: <em>"Great question — let's filter for that right now!"</em> and let your dashboard answer! </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 16 • Portfolio Showcase</span> <span>Pair your Track 1 GitHub EDA repo with your Track 2 Power BI showcase</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE — LIVE CAPSTONE DEMO --> <section class="slide" data-title="Guided Practice — Live Capstone Walkthrough"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Guided Practice • Live Demo</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">العرض المباشر</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Hands-On Lab: Live Interactive Capstone Presentation</h2> <p class="slide-sub">Share your screen in Windows Power BI Desktop and run through all 3 live demo stages!</p> </div> <div class="grid-3"> <div class="info-card is-sky"> <span class="task-badge">Stage 1 • 5 min</span> <h3 style="font-size:1.15rem;">Pre-Flight Reset &amp; Model Check</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Briefly show Model View (Star Schema), confirm your <span class="code-term">_Measures</span> table, reset all slicers, and collapse editor panes. </p> </div> <div class="info-card is-orange"> <span class="task-badge">Stage 2 • 5 min</span> <h3 style="font-size:1.15rem;">5-Min Executive Walkthrough</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Present Acts 1–4 live: Hook → Headline KPIs → Live Slicers + Cross-Filtering + Drill-Through → 3 Takeaways. </p> </div> <div class="info-card is-mint"> <span class="task-badge">Stage 3 • 10 min</span> <h3 style="font-size:1.15rem;">Live Q&amp;A Stress Test</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Answer 2 spontaneous "what-if" questions on the spot using live clicks, tooltips, and drill-through! </p> </div> </div> <div class="info-card is-purple" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;"> <div> <strong>Self-Review Prompt <span lang="ar" dir="rtl">(تقييم العرض)</span>:</strong> <span style="font-weight:600; color:var(--th-navy-2);">Which interactive moment made the insight click fastest for the viewer?</span> </div> <span class="code-term">Clear Story + Live Proof = Standout Analyst!</span> </div> </div> <footer class="slide-footer"> <span>Session 16 • Live Demo</span> <span>You built two real analytics projects from scratch!</span> </footer> </section> <!-- SLIDE 6: GRADUATION & PORTFOLIO MISSION --> <section class="slide" data-title="Capstone Wrap-Up — Portfolio Launch"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-mint">Weekly Mission • Portfolio Launch</span> <span class="lesson-pill is-orange"><span lang="ar" dir="rtl">إطلاق معرض الأعمال</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div class="mission-banner"> <div> <h2 class="slide-headline" style="font-size:1.65rem;">Final Portfolio Launch &amp; Next Steps</h2> <p class="slide-sub">Lock in both portfolio deliverables and keep your analytics momentum going!</p> </div> <span class="lesson-pill is-mint">🎓 17 / 17 Sessions Complete</span> </div> <div class="grid-2"> <div class="info-card"> <h3 style="font-size:1.15rem;">Portfolio Polish Mission</h3> <ul class="bullet-list"> <li>Save your final clean <span class="code-term">.pbix</span> project file in your Capstone folder.</li> <li>Paste the <strong>Capstone README Showcase</strong> into GitHub with your 3 key executive takeaways and DAX highlights.</li> <li>Share your live interactive walkthrough with a friend or mentor for 1 round of real-world feedback!</li> </ul> </div> <div class="info-card is-sky"> <h3 style="font-size:1.15rem;">What You Now Know, Omar</h3> <ul class="bullet-list"> <li><strong>Track 1 (Python):</strong> Pandas, data cleaning, aggregation, Matplotlib/Seaborn, EDA, &amp; GitHub.</li> <li><strong>Track 2 (Power BI):</strong> Power Query, Star Schema modeling, interactive visuals, DAX measures, &amp; storytelling.</li> <li><strong>Next Adventure:</strong> SQL queries, deeper statistics, or a second industry domain dashboard!</li> </ul> </div> </div> <div class="info-card is-orange" style="text-align:center;"> <p style="font-weight:800; color:var(--th-orange-text); font-size:1rem;">
+            🎉 Congratulations on completing the Data Analytics Roadmap! <span lang="ar" dir="rtl">أحسنت يا عمر — فخورين بإنجازك!</span> </p> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_16_powerbi_capstone">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Final-check all slicers, DAX measures, and drill-through paths</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Record or rehearse your 5-minute dashboard walkthrough</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Add your Power BI showcase notes to your GitHub portfolio</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 16 • Portfolio Launch</span> <span>Mark Session 16 complete back on the Learning Hub!</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-mint">Quick Check Quiz</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-quiz> <div> <h2 class="slide-headline">Final Quick Check: Handling Live Demo Questions</h2> <p class="slide-sub" style="margin-block-start:6px;">
+            During your live interactive Power BI walkthrough, a mentor asks: <strong>"Does that top category still lead if we look only at 2024?"</strong> What is the best analyst response? </p> </div> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="Guessing from memory risks giving the wrong answer when live data is right in front of you!"> <span class="quiz-letter">A</span> <span>Guess "probably yes" and move to the next slide</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Awesome! Filtering live with your Slicer and reading the updated DAX KPIs proves both your model and your insight in real time."> <span class="quiz-letter">B</span> <span>Click 2024 on the Slicer live, read the updated KPI &amp; Bar Chart, and drill through if needed</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Closing Power BI and rewriting Python code mid-demo wastes time when your interactive dashboard already supports filtering."> <span class="quiz-letter">C</span> <span>Close Power BI and start writing a new script from scratch</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Deleting other years destroys your historical comparison instead of slicing interactively."> <span class="quiz-letter">D</span> <span>Delete all 2022–2023 rows from the CSV file permanently</span> </button> </div> <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> <footer class="slide-footer"> <span>Session 16 • Final Quick Check</span> <span>You did it, Omar! Return to the Hub to celebrate 17 / 17!</span> </footer> </section> </main> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide" title="Previous slide (Left Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m15 18-6-6 6-6"/> </svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide" title="Next slide (Right Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m9 18 6-6-6-6"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false" title="Slide overview (O)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="3" y="3" width="7" height="7" rx="1.5"/> <rect x="14" y="3" width="7" height="7" rx="1.5"/> <rect x="3" y="14" width="7" height="7" rx="1.5"/> <rect x="14" y="14" width="7" height="7" rx="1.5"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/> </svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overview-title"> <div class="overview-panel"> <div class="overview-head"> <h2 id="overview-title" style="font-size:1.35rem;">
+          Session 16 Overview <span lang="ar" dir="rtl" style="font-size:1rem; color:var(--th-cobalt-text);">نظرة عامة</span> </h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"> <path d="M18 6 6 18M6 6l12 12"/> </svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

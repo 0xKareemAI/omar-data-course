@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 08: Guided Mini-EDA | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    [lang="ar"] {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    .ar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 12px;
+    }
+    .ar-inline {
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .mini-kpi {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mini-kpi strong {
+      font-family: var(--th-font-display);
+      color: var(--th-navy);
+      font-size: 0.98rem;
+    }
+    .mini-kpi span {
+      font-size: 0.84rem;
+      color: var(--th-muted);
+      font-weight: 600;
+    }
+    .compact-code pre {
+      font-size: 0.77rem;
+      line-height: 1.43;
+      padding: 12px 16px;
+    }
+    .step-panel-box {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .step-panel-box[hidden] {
+      display: none;
+    }
+    .svg-stage {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mission-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      font-weight: 600;
+    }
+    .practice-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .practice-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--th-font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--th-radius-pill);
+      background: var(--th-surface-mint);
+      color: var(--th-mint-text);
+      border: 1.5px solid var(--th-mint);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      .step-panel-box {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <main class="deck-stage"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Session 08 Cover — Guided Mini-EDA"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Track 1 · Session 08</span> <span class="ar-tag"><span lang="ar" dir="rtl">الجلسة 08: التحليل الاستكشافي المصغر</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex;flex-direction:column;gap:14px;"> <span class="lesson-pill is-mint" style="align-self:flex-start;">Putting Track 1 Together · <span lang="ar" dir="rtl">تحليل البيانات</span></span> <h1 class="slide-headline" style="font-size:clamp(1.9rem,3vw,2.55rem);">
+              Guided Mini-EDA: From Raw CSV to 3 Real Takeaways </h1> <p class="slide-sub" style="font-size:1.06rem;">
+              You have learned cleaning, grouping, merging, charts, and outliers. Today you unite all of them in one clean exploratory notebook before your Kaggle Capstone! </p> <div class="grid-2" style="gap:10px;margin-top:4px;"> <div class="mini-kpi"> <strong>1. Sharp Questions</strong> <span>Start with curiosity, not random code</span> </div> <div class="mini-kpi"> <strong>2. Audit &amp; Clean</strong> <span>Trust your numbers before plotting</span> </div> <div class="mini-kpi"> <strong>3. Chart + Evidence</strong> <span>Match visuals with exact metrics</span> </div> <div class="mini-kpi"> <strong>4. 3 Takeaways</strong> <span>Speak clearly like a real analyst</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Tech Hero Academy · Omar Data Analytics Roadmap</span> <span>Press &rarr; to start · O for Overview</span> </footer> </section> <!-- SLIDE 2: VISUAL SVG WORKFLOW DIAGRAM --> <section class="slide" data-title="The 4-Stage Mini-EDA Workflow (SVG)"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-teal">End-to-End Workflow</span> <span class="ar-tag"><span lang="ar" dir="rtl">منهجية التحليل</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">How All 7 Previous Sessions Connect</h2> <p class="slide-sub">Great EDA is not guessing random charts — it is a structured 4-stage pipeline from raw data to clear decisions.</p> </div> <div class="svg-stage" style="padding:16px 18px;"> <svg viewBox="0 0 960 240" width="100%" aria-label="4-Stage Guided Mini-EDA Pipeline Diagram"> <!-- Stage 1 --> <rect x="12" y="24" width="212" height="192" rx="16" fill="#E6F5FF" stroke="#1D68D4" stroke-width="2"/> <circle cx="44" cy="54" r="16" fill="#1D68D4"/> <text x="44" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">1</text> <text x="70" y="59" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#010C2A">Frame Questions</text> <text x="28" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Define 3 clear goals</text> <text x="28" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Inspect head &amp; info</text> <text x="28" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Know what 1 row =</text> <rect x="28" y="168" width="176" height="30" rx="8" fill="#FFFFFF" stroke="#8ACDF8" stroke-width="1.5"/> <text x="116" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#15499F">Sessions 01–02</text> <path d="M 228 120 L 248 120" stroke="#FC8700" stroke-width="3.5" stroke-linecap="round"/> <polygon points="246,113 258,120 246,127" fill="#FC8700"/> <!-- Stage 2 --> <rect x="258" y="24" width="212" height="192" rx="16" fill="#E0F9FB" stroke="#00B4C6" stroke-width="2"/> <circle cx="290" cy="54" r="16" fill="#00B4C6"/> <text x="290" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">2</text> <text x="316" y="59" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#010C2A">Audit &amp; Clean</text> <text x="274" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Fix nulls &amp; duplicates</text> <text x="274" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Cast numeric types</text> <text x="274" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Verify shape after</text> <rect x="274" y="168" width="176" height="30" rx="8" fill="#FFFFFF" stroke="#00B4C6" stroke-width="1.5"/> <text x="362" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#005A66">Session 03</text> <path d="M 474 120 L 494 120" stroke="#FC8700" stroke-width="3.5" stroke-linecap="round"/> <polygon points="492,113 504,120 492,127" fill="#FC8700"/> <!-- Stage 3 --> <rect x="504" y="24" width="212" height="192" rx="16" fill="#FFF4E3" stroke="#FFB703" stroke-width="2"/> <circle cx="536" cy="54" r="16" fill="#FC8700"/> <text x="536" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">3</text> <text x="562" y="59" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#010C2A">Explore &amp; Plot</text> <text x="520" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Engineer key ratios</text> <text x="520" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Groupby comparisons</text> <text x="520" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1E2942">&bull; Charts &amp; outliers</text> <rect x="520" y="168" width="176" height="30" rx="8" fill="#FFFFFF" stroke="#FFB703" stroke-width="1.5"/> <text x="608" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9A4800">Sessions 04–07</text> <path d="M 720 120 L 740 120" stroke="#FC8700" stroke-width="3.5" stroke-linecap="round"/> <polygon points="738,113 750,120 738,127" fill="#FC8700"/> <!-- Stage 4 --> <rect x="750" y="24" width="198" height="192" rx="16" fill="#E7FBF3" stroke="#10B981" stroke-width="2"/> <circle cx="782" cy="54" r="16" fill="#10B981"/> <text x="782" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">4</text> <text x="808" y="59" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#010C2A">3 Takeaways</text> <text x="766" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">&bull; Insight + exact #</text> <text x="766" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">&bull; Comparison context</text> <text x="766" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">&bull; Clean Markdown story</text> <rect x="766" y="168" width="166" height="30" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/> <text x="849" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#065F46">Session 08 Goal</text> </svg> </div> </div> <footer class="slide-footer"> <span>Session 08 · Guided Mini-EDA Workflow</span> <span>Slide 2 of 7</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="Insight Framing &amp; Notebook Discipline"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Insight Framing</span> <span class="ar-tag"><span lang="ar" dir="rtl">صياغة النتائج</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">How to Turn Numbers Into Memorable Insights</h2> <p class="slide-sub">Click each stage to see the exact habit that separates a beginner notebook from a portfolio-ready EDA.</p> </div> <div data-step-group style="display:flex;flex-direction:column;gap:14px;"> <div class="step-tabs" role="tablist" aria-label="Mini-EDA framing steps"> <button type="button" class="step-tab-btn" data-step-target="s8-1" aria-selected="true"> <span class="step-num-badge">1</span> <span>5-Line Audit</span> </button> <button type="button" class="step-tab-btn" data-step-target="s8-2" aria-selected="false"> <span class="step-num-badge">2</span> <span>Sharp Questions</span> </button> <button type="button" class="step-tab-btn" data-step-target="s8-3" aria-selected="false"> <span class="step-num-badge">3</span> <span>Insight Formula</span> </button> <button type="button" class="step-tab-btn" data-step-target="s8-4" aria-selected="false"> <span class="step-num-badge">4</span> <span>Notebook Polish</span> </button> </div> <div class="step-panel-box" data-step-panel="s8-1"> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Start Every Notebook with a 5-Line Audit</h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Before plotting anything, check rows/columns, data types, missing values, and duplicate rows so surprises don't break your charts later. </p> <div class="info-card is-sky" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-cobalt-text);">Save this audit block as Cell #2 in every Colab project!</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · 5-Line Audit</span></div> <pre><code>print("Shape:", df.shape)
+print("Duplicates:", df.duplicated().sum())
+print(df.isna().sum())
+display(df.describe())</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s8-2" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Ask Sharp, Specific Questions</h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Weak: <em>"Analyze Spotify songs."</em><br>
+                Strong: <em>"Do high-energy tracks get more streams, or do acoustic/chill songs perform differently across release years?"</em> </p> <div class="info-card is-teal" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-teal-text);">Each question should naturally point to 1 groupby table + 1 chart.</span> </div> </div> <div class="info-card is-orange" style="gap:8px;"> <strong style="font-family:var(--th-font-display);font-size:1.02rem;">Question Template</strong> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+                1. <strong>Ranking:</strong> Which group leads on [metric]?<br>
+                2. <strong>Trend:</strong> How has [metric] changed over time?<br>
+                3. <strong>Link/Outlier:</strong> Does [X] relate to [Y], and who breaks the pattern? </p> </div> </div> <div class="step-panel-box" data-step-panel="s8-3" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">The 3-Part Data-Backed Insight Formula</h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Never write "RPG games are popular." Always combine: <strong>[Finding] + [Exact Number/Comparison] + [Why It Matters]</strong>. </p> <div class="info-card is-mint" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-mint-text);">Example: "RPG titles average 68 hrs playtime — 62% higher than Action (42 hrs) — driving top player retention."</span> </div> </div> <div class="info-card is-sky" style="gap:6px;"> <strong style="font-family:var(--th-font-display);">Checklist for Every Takeaway</strong> <span style="font-size:0.9rem;color:var(--th-navy-2);">&check; Specific metric &amp; units<br>&check; Comparison baseline<br>&check; Backed by a chart or table</span> </div> </div> <div class="step-panel-box" data-step-panel="s8-4" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Organize Colab Like a Readable Report</h3> <p style="font-size:0.95rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Use Markdown headers (<span class="code-term">## 1. Data Cleaning</span>, <span class="code-term">## 2. Question 1</span>) and delete broken test cells before sharing. </p> <div class="info-card is-purple" style="padding:10px 14px;"> <span style="font-size:0.88rem;font-weight:700;color:var(--th-purple-text);">Always test "Runtime &rarr; Restart session and run all" to prove it runs cleanly!</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Markdown Structure</span></div> <pre><code># Mini-EDA: Steam Top Games
+## 1. Audit &amp; Cleaning
+## 2. Q1: Which genres lead playtime?
+## 3. Key Takeaways (3 Bullets)</code></pre> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 08 · Insight Framing</span> <span>Slide 3 of 7</span> </footer> </section> <!-- SLIDE 4: COPYABLE COLAB CODE CARD --> <section class="slide" data-title="Mini-EDA Reusable Colab Template"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Starter Skeleton · Colab</span> <span class="ar-tag"><span lang="ar" dir="rtl">قالب التحليل</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;"> <div> <h2 class="slide-headline">Copy-Ready Mini-EDA Notebook Skeleton</h2> <p class="slide-sub">Use this clean structure for today's Guided Mini-EDA — and reuse it next week for your Kaggle Capstone.</p> </div> <span class="lesson-pill is-mint">Audit &rarr; Clean &rarr; Engineer &rarr; Plot</span> </div> <div class="code-card compact-code"> <div class="code-card-header"> <span>session_08_mini_eda_skeleton.py</span> <button type="button" class="copy-code-btn" data-copy-target="s8-colab-code">Copy Code</button> </div> <pre><code id="s8-colab-code">import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+# 1. Load &amp; Audit
+df = pd.read_csv("your_dataset.csv")
+print("Shape:", df.shape, "| Nulls:", df.isna().sum().sum(), "| Dupes:", df.duplicated().sum())
+
+# 2. Clean &amp; Feature Engineer
+df = df.drop_duplicates().dropna(subset=["key_metric"])
+df["efficiency_ratio"] = (df["output"] / df["effort"]).round(2)
+
+# 3. Group &amp; Visualize Question 1
+summary = df.groupby("category")["key_metric"].median().sort_values(ascending=False).reset_index()
+plt.figure(figsize=(8, 4))
+sns.barplot(data=summary.head(6), x="key_metric", y="category")
+plt.title("Top Categories by Median Key Metric")
+plt.tight_layout()
+plt.show()</code></pre> </div> </div> <footer class="slide-footer"> <span>Session 08 · Mini-EDA Template</span> <span>Slide 4 of 7</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — 25-Min Live Mini-EDA"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-orange">Guided Practice</span> <span class="ar-tag"><span lang="ar" dir="rtl">تدريب موجّه</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">25-Minute Guided Mini-EDA Sprint</h2> <p class="slide-sub">Work through a clean end-to-end analysis in Google Colab across 3 hands-on checkpoints.</p> </div> <div class="grid-2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;"> <div class="practice-card"> <span class="practice-badge">Checkpoint 01 · Audit</span> <h3 style="font-size:1.06rem;">Clean &amp; Engineer</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Load the CSV, fix missing values or duplicates, and engineer <strong>1 calculated metric</strong> that makes comparisons fair. </p> <div class="info-card is-sky" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-cobalt-text);">Target time: ~7 minutes</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Checkpoint 02 · Charts</span> <h3 style="font-size:1.06rem;">Build 2 Key Visuals</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Create <strong>1 grouped bar chart</strong> and <strong>1 scatter or box plot</strong> with insight titles, axis units, and clean spacing. </p> <div class="info-card is-teal" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-teal-text);">Target time: ~12 minutes</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Checkpoint 03 · Story</span> <h3 style="font-size:1.06rem;">Draft 3 Takeaways</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Write 3 Markdown bullets at the bottom using: <strong>Observation + Exact Metric + Comparison</strong>. Read them aloud! </p> <div class="info-card is-mint" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-mint-text);">Target time: ~6 minutes</span> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 08 · Guided Practice</span> <span>Slide 5 of 7</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission — Polish &amp; Pick Capstone Dataset"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-mint">Weekly Mission</span> <span class="ar-tag"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="grid-2-wide"> <div style="display:flex;flex-direction:column;gap:12px;"> <h2 class="slide-headline">This Week's Mission <span lang="ar" dir="rtl" class="ar-inline">· مهمة الأسبوع</span></h2> <p class="slide-sub">Lock in your Mini-EDA notebook AND choose the Kaggle dataset for next week's Track 1 Capstone!</p> <div class="info-card is-mint"> <h3 style="font-size:1.05rem;">Before Session 09 (Capstone Build)</h3> <ol class="mission-list"> <li><strong>Complete Your Mini-EDA:</strong> Ensure your notebook runs top-to-bottom cleanly with 3 charts and 3 data-backed takeaways in Markdown.</li> <li><strong>Shortlist 2 Kaggle Datasets:</strong> Pick topics you genuinely care about (football, Spotify, Steam, Netflix, or fitness) with 500+ rows and at least 6 columns.</li> <li><strong>Write 3 Capstone Questions:</strong> Bring 3 questions you want to answer on your #1 dataset pick next session.</li> </ol> </div> </div> <div class="aside-stack"> <div class="info-card is-purple" style="width:100%;"> <h3 style="font-size:1.02rem;">Next Week: Session 09 Capstone! <span lang="ar" dir="rtl" class="ar-inline">· مشروع التخرج</span></h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+                You are ready to build an independent portfolio project in Google Colab and publish it to GitHub in Sessions 09–10. </p> </div>
+</div> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_08_guided_mini_eda">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Run the full 4-stage Mini-EDA flow from question to chart</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Write 3 number-backed takeaways in Markdown</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Pick your Track 1 Capstone Kaggle dataset</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 08 · Weekly Mission</span> <span>Slide 6 of 7</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz — Data-Backed Insights"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Quick Check</span> <span class="ar-tag"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Quick Check <span lang="ar" dir="rtl" class="ar-inline">· اختبر فهمك</span></h2> <p class="slide-sub" style="margin-top:4px;">
+            Which of the following is a strong, <strong>data-backed takeaway</strong> for an EDA notebook? </p> </div> <div data-quiz style="display:flex;flex-direction:column;gap:12px;"> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="Too vague! There are no numbers, no comparison baseline, and no chart/sample context."> <span class="quiz-letter">A</span> <span>"Midfielders are really good and play a lot of matches."</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Listing code syntax is not an insight — stakeholders want what the data revealed, not which function you called."> <span class="quiz-letter">B</span> <span>"I ran df.groupby('pos').mean() and made a seaborn barplot."</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Spot on! It gives the exact metric (0.74 vs 0.41 g/a per 90), a clear comparison (80% higher), and dataset scope."> <span class="quiz-letter">C</span> <span>"Forwards averaged 0.74 G+A per 90 — 80% higher than Midfielders (0.41) across 420 players."</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="That is an unverified guess. Data-backed takeaways summarize evidence you observed in the dataset."> <span class="quiz-letter">D</span> <span>"Football clubs probably spend too much money on transfers."</span> </button> </div> <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> </div> <footer class="slide-footer"> <span>Session 08 · Quick Check</span> <span>Slide 7 of 7</span> </footer> </section> </main> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden> <div class="overview-panel" role="dialog" aria-modal="true" aria-label="Slide overview"> <div class="overview-head"> <h2 style="font-size:1.25rem;">Session 08 Slides · <span lang="ar" dir="rtl">نظرة عامة</span></h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

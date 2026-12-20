@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 14: Intro to DAX Measures | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ar-tag {
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .hero-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-start: 4px;
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hero-point-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--th-surface-purple);
+      color: var(--th-purple-text);
+      border: 1.5px solid #C4B5FD;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--th-font-display);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .wireframe-wrap {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wireframe-svg {
+      inline-size: 100%;
+      max-block-size: 325px;
+      height: auto;
+    }
+
+    .step-panel-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .step-panel-card[hidden] {
+      display: none;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--th-navy-2);
+    }
+
+    .mini-box {
+      background: var(--th-canvas);
+      border: 2px dashed var(--th-sky);
+      border-radius: var(--th-radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .task-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    .mission-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #F3EEFF 0%, #E0F9FB 100%);
+      border: 2px solid #C4B5FD;
+      border-radius: var(--th-radius-lg);
+      padding: 14px 18px;
+    }
+
+    .code-card pre {
+      font-size: 0.80rem;
+      line-height: 1.46;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 900px) {
+      .step-panel-card, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <main class="deck-stage" aria-label="Session 14 Slides: Intro to DAX Measures"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Cover — Intro to DAX Measures"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Track 2 • Session 14 <span class="ar-tag" lang="ar" dir="rtl">• المسار الثاني</span></span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">معادلات DAX</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">
+            ← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span> </a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex; flex-direction:column; gap:12px;"> <span class="lesson-pill is-orange" style="align-self:flex-start;">⚡ Data Analysis Expressions • Core Concept</span> <h1 class="slide-headline" style="font-size:clamp(1.85rem, 3vw, 2.55rem);">
+              Intro to DAX Measures </h1> <p class="slide-sub">
+              Unlock dynamic KPIs that recalculate on every click using <span class="code-term">SUM</span>, <span class="code-term">AVERAGE</span>, <span class="code-term">DIVIDE</span>, and <span class="code-term">CALCULATE</span>. </p> <div class="hero-list"> <div class="hero-point"> <span class="hero-point-num">1</span> <span>Understand Calculated Columns vs. Dynamic Measures</span> </div> <div class="hero-point"> <span class="hero-point-num">2</span> <span>See how Filter Context changes what a Measure calculates</span> </div> <div class="hero-point"> <span class="hero-point-num">3</span> <span>Deliverable: 3–4 dynamic KPI Measures responding to slicers</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 14 • Intro to DAX Measures</span> <span>Use ← → arrows or bottom bar • Press <strong>O</strong> for overview</span> </footer> </section> <!-- SLIDE 2: FILTER CONTEXT SVG --> <section class="slide" data-title="Concept — How Filter Context Works"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">Core Concept</span> <span class="lesson-pill is-sky"><span lang="ar" dir="rtl">سياق التصفية</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">How DAX Filter Context Evaluates Every Visual</h2> <p class="slide-sub">A Measure does not store fixed numbers — it filters the model first, then computes on the remaining rows.</p> </div> <div class="grid-2-wide" style="align-items:stretch;"> <div class="wireframe-wrap"> <svg class="wireframe-svg" viewBox="0 0 720 370" role="img" aria-label="DAX filter context pipeline diagram showing Slicer and Chart Axis filtering the Fact Table before SUM executes"> <rect x="8" y="8" width="704" height="354" rx="18" fill="#F4F9FF" stroke="#CFE2F7" stroke-width="2.5"/> <!-- Step 1: Filters --> <rect x="24" y="28" width="200" height="142" rx="14" fill="#E6F5FF" stroke="#1D68D4" stroke-width="2"/> <text x="40" y="54" fill="#15499F" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">1. ACTIVE FILTERS</text> <rect x="40" y="70" width="168" height="36" rx="9" fill="#FFFFFF" stroke="#8ACDF8" stroke-width="1.5"/> <text x="52" y="93" fill="#010C2A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Slicer: Year = 2024</text> <rect x="40" y="116" width="168" height="36" rx="9" fill="#FFF4E3" stroke="#FC8700" stroke-width="1.5"/> <text x="52" y="139" fill="#9A4800" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Axis: Club = Arsenal</text> <!-- Arrow 1 --> <line x1="228" y1="98" x2="268" y2="98" stroke="#1D68D4" stroke-width="3"/> <polygon points="274,98 263,92 263,104" fill="#1D68D4"/> <!-- Step 2: Filtered Fact Table --> <rect x="278" y="28" width="212" height="204" rx="14" fill="#FFFFFF" stroke="#00B4C6" stroke-width="2"/> <text x="294" y="54" fill="#005A66" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">2. FILTERED FACT TABLE</text> <rect x="294" y="68" width="180" height="28" rx="6" fill="#E0F9FB"/> <text x="304" y="86" fill="#005A66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2024 | Arsenal | 3 goals</text> <rect x="294" y="102" width="180" height="28" rx="6" fill="#E0F9FB"/> <text x="304" y="120" fill="#005A66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2024 | Arsenal | 2 goals</text> <rect x="294" y="136" width="180" height="28" rx="6" fill="#F1F5F9" opacity="0.55"/> <text x="304" y="154" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" text-decoration="line-through">2023 | Arsenal | 1 goal</text> <rect x="294" y="170" width="180" height="28" rx="6" fill="#F1F5F9" opacity="0.55"/> <text x="304" y="188" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" text-decoration="line-through">2024 | Chelsea | 4 goals</text> <text x="294" y="218" fill="#065F46" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Only matching rows stay!</text> <!-- Arrow 2 --> <line x1="494" y1="98" x2="530" y2="98" stroke="#10B981" stroke-width="3"/> <polygon points="536,98 525,92 525,104" fill="#10B981"/> <!-- Step 3: DAX Measure Evaluates --> <rect x="540" y="28" width="156" height="204" rx="14" fill="#0B1430" stroke="#1E3266" stroke-width="2"/> <text x="556" y="54" fill="#0EDBEF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">3. DAX MEASURE</text> <text x="556" y="88" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Total Goals =</text> <text x="556" y="108" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">SUM(fact[goals])</text> <rect x="556" y="132" width="124" height="78" rx="12" fill="#122048" stroke="#10B981" stroke-width="2"/> <text x="618" y="158" text-anchor="middle" fill="#A7F3D0" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">LIVE RESULT</text> <text x="618" y="194" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="32" font-weight="700">5</text> <!-- Bottom Callout: CALCULATE Override --> <rect x="24" y="252" width="672" height="90" rx="14" fill="#FFF4E3" stroke="#FC8700" stroke-width="2"/> <text x="44" y="280" fill="#9A4800" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">⚡ WHAT DOES CALCULATE() DO?</text> <text x="44" y="305" fill="#010C2A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Home Goals = CALCULATE([Total Goals], fact_matches[venue] = "Home")</text> <text x="44" y="328" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">It injects or overrides a filter inside Step 1 before the Fact Table is summed!</text> </svg> </div> <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;"> <div class="info-card is-sky"> <strong style="font-size:1rem;">No Stored Cells</strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Measures take zero extra table rows — they live in memory and adapt to every slicer or chart click. </p> </div> <div class="info-card is-teal"> <strong style="font-size:1rem;">Reusable Across Visuals</strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Write <span class="code-term">[Total Goals]</span> once, then use it in KPI cards, bar charts, line charts, and even inside other measures! </p> </div> <div class="info-card is-orange"> <strong style="font-size:1rem;">Python Bridge <span lang="ar" dir="rtl">(الربط ببايثون)</span></strong> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+                Think of <span class="code-term">CALCULATE</span> like combining a Pandas boolean mask + <span class="code-term">.sum()</span> in one dynamic formula! </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 14 • Filter Context</span> <span>Filter Context = Slicers + Visual Axes + Cross-Filters + CALCULATE</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="Interactive Guide — Columns vs. Measures &amp; DAX Functions"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">DAX Fundamentals</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">الفرق بين العمود والمقياس</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-step-group> <div> <h2 class="slide-headline">4 Essential DAX Concepts to Master Today</h2> <p class="slide-sub">Click each tab to compare Calculated Columns vs. Measures and learn core DAX functions.</p> </div> <div class="step-tabs" role="tablist" aria-label="DAX Concepts"> <button type="button" class="step-tab-btn" role="tab" data-step-target="dax-vs" aria-selected="true"> <span class="step-num-badge">1</span> <span>Column vs. Measure</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="dax-agg" aria-selected="false"> <span class="step-num-badge">2</span> <span>SUM &amp; AVERAGE</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="dax-div" aria-selected="false"> <span class="step-num-badge">3</span> <span>DIVIDE Ratios</span> </button> <button type="button" class="step-tab-btn" role="tab" data-step-target="dax-calc" aria-selected="false"> <span class="step-num-badge">4</span> <span>CALCULATE()</span> </button> </div> <div class="step-panel-card" data-step-panel="dax-vs"> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Calculated Column vs. Measure</h3> <ul class="bullet-list"> <li><strong>Calculated Column:</strong> Runs row-by-row on refresh and saves values inside the table (great for Slicers &amp; categories like "High / Low").</li> <li><strong>Measure:</strong> Aggregates dynamically on the fly based on whatever slicers/bars are selected (great for KPIs, % rates, totals).</li> <li><strong>Rule of Thumb:</strong> If it goes on a KPI card or chart value, make it a <strong>Measure</strong>!</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Quick Memory Trick</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);"> <strong>Column</strong> = "What is true for THIS row?" (Row Context)<br> <strong>Measure</strong> = "What is true for ALL filtered rows?" (Filter Context) </p> </div> </div> <div class="step-panel-card" data-step-panel="dax-agg" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">SUM, AVERAGE &amp; COUNTROWS</h3> <ul class="bullet-list"> <li><span class="code-term">SUM(table[column])</span> adds every numeric value in the active filter context.</li> <li><span class="code-term">AVERAGE(table[column])</span> finds the mean across active rows — much safer than averaging pre-rounded percentages!</li> <li><span class="code-term">COUNTROWS(table)</span> counts how many records match the current filters (e.g., Total Matches or Total Orders).</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Explicit &gt; Implicit</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Writing explicit measures beats dragging raw columns because you control formatting, naming, and reuse! </p> </div> </div> <div class="step-panel-card" data-step-panel="dax-div" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">Safe Ratios with DIVIDE()</h3> <ul class="bullet-list"> <li>Never write <span class="code-term">[A] / [B]</span> if <span class="code-term">[B]</span> could ever be zero under a filter!</li> <li>Use <span class="code-term">DIVIDE([Numerator], [Denominator], 0)</span> — it returns <span class="code-term">0</span> (or blank) cleanly instead of <span class="code-term">Infinity / NaN</span>.</li> <li>Remember to select the measure and set Format to <strong>Percentage (%)</strong> in the Measure Tools ribbon.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Why Measures Matter for %</span> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              A ratio must divide the <em>filtered sum</em> by the <em>filtered total</em> — you can only get that right with a Measure! </p> </div> </div> <div class="step-panel-card" data-step-panel="dax-calc" hidden> <div> <h3 style="font-size:1.3rem; margin-block-end:8px;">CALCULATE() — Your DAX Superpower</h3> <ul class="bullet-list"> <li>Syntax: <span class="code-term">CALCULATE(&lt;Expression&gt;, &lt;Filter 1&gt;, ...)</span>.</li> <li>Evaluates your existing measure under an extra condition — e.g., only <span class="code-term">"Wins"</span>, only <span class="code-term">Year = 2024</span>, or removing a filter with <span class="code-term">ALL()</span>.</li> <li>Pair <span class="code-term">CALCULATE</span> + <span class="code-term">DIVIDE</span> to build instant "% of Total" or "Win Rate %" KPIs.</li> </ul> </div> <div class="mini-box"> <span class="task-badge">Pattern to Remember</span> <p style="font-size:0.86rem; font-family:var(--th-font-mono); font-weight:700; color:var(--th-cobalt-text);">
+              CALCULATE([Base Measure], Table[Col] = "Value") </p> </div> </div> </div> <footer class="slide-footer"> <span>Session 14 • DAX Concepts</span> <span>Click tabs 1–4 to explore each building block</span> </footer> </section> <!-- SLIDE 4: COPYABLE DAX MEASURES CARD --> <section class="slide" data-title="Copyable DAX — 4 Dynamic KPI Measures"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-purple">DAX Starter Pack</span> <span class="lesson-pill is-orange"><span lang="ar" dir="rtl">أمثلة معادلات جاهزة</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">4 Copy-Ready DAX Measures (Football / General Template)</h2> <p class="slide-sub">Copy these patterns, swap in your own Fact table &amp; column names, and paste into Power BI's Formula Bar.</p> </div> <div class="grid-2" style="align-items:stretch;"> <div class="code-card"> <div class="code-card-header"> <span>kpi_measures.dax</span> <button type="button" class="copy-code-btn" data-copy-target="s14-dax-code">Copy DAX</button> </div> <pre><code id="s14-dax-code">// 1. Basic Row Count &amp; Total
+Total Matches = COUNTROWS(fact_matches)
+
+Total Goals = SUM(fact_matches[goals])
+
+// 2. Dynamic Average
+Avg Goals per Match = AVERAGE(fact_matches[goals])
+
+// 3. Filtered Measure using CALCULATE
+Home Goals =
+CALCULATE(
+    [Total Goals],
+    fact_matches[venue] = "Home"
+)
+
+// 4. Safe Percentage Ratio using DIVIDE
+Home Goal Share % =
+DIVIDE([Home Goals], [Total Goals], 0)</code></pre> </div> <div style="display:flex; flex-direction:column; gap:12px;"> <div class="info-card is-mint"> <strong style="font-size:1rem;">Pro Organization Tip: Create a <span class="code-term">_Measures</span> Table</strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                In <strong>Home → Enter Data</strong>, create an empty table named <span class="code-term">_Measures</span>. Store all your DAX measures there so they stay neatly at the top of the Data pane! </p> </div> <div class="info-card is-sky"> <strong style="font-size:1rem;">Reference Measures Inside Measures</strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                Notice how <span class="code-term">[Home Goals]</span> reuses <span class="code-term">[Total Goals]</span> instead of repeating <span class="code-term">SUM(...)</span>. Cleaner and easier to maintain! </p> </div> <div class="info-card is-orange"> <strong style="font-size:1rem;">Formatting Counts <span lang="ar" dir="rtl">(التنسيق)</span></strong> <p style="font-size:0.89rem; font-weight:600; color:var(--th-navy-2);">
+                Click any measure in the Data pane → open <strong>Measure tools</strong> → set comma separators, 1–2 decimals, or <span class="code-term">%</span> format. </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 14 • DAX Starter Pack</span> <span>Always format your Measures right after creating them</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — Build Live Measures"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Guided Practice</span> <span class="lesson-pill is-teal"><span lang="ar" dir="rtl">تطبيق عملي مباشر</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Hands-On Lab: Upgrade Session 13 Visuals with DAX</h2> <p class="slide-sub">Open your <span class="code-term">.pbix</span> project and replace raw column drags with 3–4 dynamic DAX measures.</p> </div> <div class="grid-3"> <div class="info-card is-sky"> <span class="task-badge">Step 1</span> <h3 style="font-size:1.15rem;">Build Base Measures</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Create a <span class="code-term">Total Records</span> measure (<span class="code-term">COUNTROWS</span>) and one main metric measure (<span class="code-term">SUM</span> or <span class="code-term">AVERAGE</span>). Put them on your top KPI cards. </p> </div> <div class="info-card is-teal"> <span class="task-badge">Step 2</span> <h3 style="font-size:1.15rem;">Add a CALCULATE Measure</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Pick one spotlight segment in your dataset (e.g., <span class="code-term">2024</span>, <span class="code-term">Top Rated</span>, or <span class="code-term">Home</span>) and write a <span class="code-term">CALCULATE</span> measure for it. </p> </div> <div class="info-card is-purple"> <span class="task-badge">Step 3</span> <h3 style="font-size:1.15rem;">Build a Safe % Share</h3> <p style="font-size:0.9rem; font-weight:600; color:var(--th-navy-2);">
+              Combine your two measures with <span class="code-term">DIVIDE(..., ..., 0)</span>, format as <span class="code-term">%</span>, and click a slicer to verify the percentage updates dynamically! </p> </div> </div> <div class="info-card is-mint" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;"> <div> <strong>Debug Checkpoint <span lang="ar" dir="rtl">(تحقق سريع)</span>:</strong> <span style="font-weight:600; color:var(--th-navy-2);">Why does Power BI wrap column names in single quotes when a table name has spaces, like <span class="code-term">'Fact Sales'[Revenue]</span>?</span> </div> <span class="code-term">Clean table names = cleaner DAX!</span> </div> </div> <footer class="slide-footer"> <span>Session 14 • Guided Practice</span> <span>Look for the calculator icon next to every Measure in the Data pane</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-orange">Weekly Mission</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body"> <div class="mission-banner"> <div> <h2 class="slide-headline" style="font-size:1.65rem;">Your Solo Mission Before Session 15</h2> <p class="slide-sub">Turn every metric on your dashboard into a clean, formatted DAX Measure.</p> </div> <span class="lesson-pill is-orange">⏱️ 30–45 Minutes</span> </div> <div class="grid-2"> <div class="info-card"> <h3 style="font-size:1.15rem;">DAX Deliverables</h3> <ul class="bullet-list"> <li>Organize at least <strong>4 custom Measures</strong> inside a <span class="code-term">_Measures</span> table.</li> <li>Include at least <strong>1 <span class="code-term">SUM</span>/<span class="code-term">AVERAGE</span></strong>, <strong>1 <span class="code-term">CALCULATE</span></strong>, and <strong>1 <span class="code-term">DIVIDE</span> ratio</strong>.</li> <li>Swap out any raw numeric fields in your Bar/Line charts for your explicit Measures.</li> </ul> </div> <div class="info-card is-sky"> <h3 style="font-size:1.15rem;">Test &amp; Verify Questions</h3> <ul class="bullet-list"> <li>Click 2 different Slicer combinations — do all 4 KPIs recalculate accurately?</li> <li>Check one edge-case filter with small counts — does <span class="code-term">DIVIDE</span> prevent errors?</li> <li>Note 1 surprising percentage change you discovered!</li> </ul> </div> </div> <div class="info-card is-teal" style="text-align:center;"> <p style="font-weight:700; color:var(--th-teal-text);">
+            Next Session Preview: In Session 15 we'll elevate layout hierarchy, color restraint, tooltips, and drill-through! <span lang="ar" dir="rtl">تصميم احترافي!</span> </p> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_14_dax_measures">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Create 3–4 dynamic DAX measures (SUM, AVERAGE, CALCULATE)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Add measures to KPI cards and format clearly</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Test slicers to verify measures update dynamically</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 14 • Weekly Mission</span> <span>Save your .pbix file before closing Power BI Desktop</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz"> <header class="slide-header"> <div class="slide-header-meta"> <a class="brand-chip" href="../../index.html"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </a> <span class="lesson-pill is-mint">Quick Check Quiz</span> <span class="lesson-pill is-purple"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">← Back to Hub <span lang="ar" dir="rtl">العودة للرئيسية</span></a> </div> </header> <div class="slide-body" data-quiz> <div> <h2 class="slide-headline">Quick Check: Calculated Column vs. Measure</h2> <p class="slide-sub" style="margin-block-start:6px;">
+            Omar wants a KPI Card showing <strong>Win Rate %</strong> that updates automatically whenever a user filters by Season or Stadium. Which should he create? </p> </div> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="A Calculated Column freezes row-level values at refresh time and cannot dynamically re-divide filtered totals."> <span class="quiz-letter">A</span> <span>A Calculated Column on the Fact table</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Hardcoding a static number won't respond when slicers or bars are clicked."> <span class="quiz-letter">B</span> <span>A static text box typed manually on the canvas</span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Correct! A DAX Measure using DIVIDE + CALCULATE evaluates dynamically in Filter Context on every slicer click."> <span class="quiz-letter">C</span> <span>A DAX Measure using DIVIDE() and CALCULATE()</span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Sorting alphabetically only changes order, not how percentages are calculated."> <span class="quiz-letter">D</span> <span>Sort the Slicer alphabetically</span> </button> </div> <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> <footer class="slide-footer"> <span>Session 14 • Quick Check</span> <span>Awesome DAX work! Next up: Session 15 Dashboard Design</span> </footer> </section> </main> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide" title="Previous slide (Left Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m15 18-6-6 6-6"/> </svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide" title="Next slide (Right Arrow)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m9 18 6-6-6-6"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false" title="Slide overview (O)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="3" y="3" width="7" height="7" rx="1.5"/> <rect x="14" y="3" width="7" height="7" rx="1.5"/> <rect x="3" y="14" width="7" height="7" rx="1.5"/> <rect x="14" y="14" width="7" height="7" rx="1.5"/> </svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/> </svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overview-title"> <div class="overview-panel"> <div class="overview-head"> <h2 id="overview-title" style="font-size:1.35rem;">
+          Session 14 Overview <span lang="ar" dir="rtl" style="font-size:1rem; color:var(--th-cobalt-text);">نظرة عامة</span> </h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"> <path d="M18 6 6 18M6 6l12 12"/> </svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

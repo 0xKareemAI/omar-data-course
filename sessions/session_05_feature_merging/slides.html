@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Session 05: Feature Creation &amp; Merging | Tech Hero Academy</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="../../templates/tech_hero_slides.css"> <style>
+    [lang="ar"] {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    .ar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 12px;
+    }
+    .ar-inline {
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mini-kpi {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mini-kpi strong {
+      font-family: var(--th-font-display);
+      color: var(--th-navy);
+      font-size: 0.98rem;
+    }
+    .mini-kpi span {
+      font-size: 0.84rem;
+      color: var(--th-muted);
+      font-weight: 600;
+    }
+    .compact-code pre {
+      font-size: 0.79rem;
+      line-height: 1.46;
+      padding: 12px 16px;
+    }
+    .step-panel-box {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .step-panel-box[hidden] {
+      display: none;
+    }
+    .svg-stage {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mission-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--th-navy-2);
+      font-weight: 600;
+    }
+    .practice-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .practice-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--th-font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--th-radius-pill);
+      background: var(--th-surface-teal);
+      color: var(--th-teal-text);
+      border: 1.5px solid var(--th-teal);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      .step-panel-box {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+<body> <div id="slide-live-status" class="sr-only" aria-live="polite"></div> <main class="deck-stage"> <!-- SLIDE 1: COVER --> <section class="slide is-active" data-title="Session 05 Cover — Feature Creation &amp; Merging"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Track 1 · Session 05</span> <span class="ar-tag"><span lang="ar" dir="rtl">الجلسة 05: هندسة الميزات ودمج الجداول</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="cover-solo"> <div style="display:flex;flex-direction:column;gap:14px;"> <span class="lesson-pill is-teal" style="align-self:flex-start;">Data Analytics with Omar · <span lang="ar" dir="rtl">تحليل البيانات</span></span> <h1 class="slide-headline" style="font-size:clamp(1.9rem,3vw,2.55rem);">
+              Feature Creation &amp; Merging Tables </h1> <p class="slide-sub" style="font-size:1.06rem;">
+              Stop analyzing only the raw columns you were given. Today you will engineer smarter metrics and stitch multiple tables together like a pro analyst. </p> <div class="grid-2" style="gap:10px;margin-top:4px;"> <div class="mini-kpi"> <strong>1. Calculated Columns</strong> <span>Fast math across entire columns</span> </div> <div class="mini-kpi"> <strong>2. Custom <span class="code-term">.apply()</span></strong> <span>Label rows with custom Python rules</span> </div> <div class="mini-kpi"> <strong>3. <span class="code-term">pd.merge()</span></strong> <span>Join related tables by shared ID key</span> </div> <div class="mini-kpi"> <strong>4. <span class="code-term">pd.concat()</span></strong> <span>Stack multiple CSVs into one table</span> </div> </div> </div> </div> </div> <footer class="slide-footer"> <span>Tech Hero Academy · Omar Data Analytics Roadmap</span> <span>Press &rarr; to start · O for Overview</span> </footer> </section> <!-- SLIDE 2: CONCEPT INTUITION + VISUAL SVG --> <section class="slide" data-title="Why Merge &amp; Engineer Features?"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-teal">Concept Intuition</span> <span class="ar-tag"><span lang="ar" dir="rtl">فكرة الدمج والميزات</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Two Ways to Level Up Your Dataset</h2> <p class="slide-sub">Real data lives across separate files — and raw stats rarely tell the full story until you combine them.</p> </div> <div class="grid-2" style="align-items:stretch;"> <div class="svg-stage" style="flex-direction:column;gap:10px;"> <strong style="font-family:var(--th-font-display);color:var(--th-navy);font-size:1.05rem;"> <span class="code-term">pd.merge()</span> vs <span class="code-term">pd.concat()</span> </strong> <svg viewBox="0 0 540 245" width="100%" aria-label="Diagram comparing merge side-by-side join and concat vertical stacking"> <!-- Merge Side-by-Side --> <rect x="10" y="10" width="520" height="112" rx="14" fill="#F4F9FF" stroke="#CFE2F7" stroke-width="2"/> <text x="26" y="33" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#15499F">MERGE (Side-by-Side on Shared Key: club_id)</text> <rect x="26" y="45" width="145" height="64" rx="10" fill="#FFFFFF" stroke="#8ACDF8" stroke-width="2"/> <text x="98" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#010C2A">players_df</text> <text x="98" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">name | goals | club_id</text> <text x="98" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#005A66">key = "LIV"</text> <text x="188" y="82" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#FC8700">+</text> <rect x="206" y="45" width="130" height="64" rx="10" fill="#FFFFFF" stroke="#00B4C6" stroke-width="2"/> <text x="271" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#010C2A">clubs_df</text> <text x="271" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">club_id | league</text> <text x="271" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#005A66">key = "LIV"</text> <text x="353" y="82" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#10B981">&rarr;</text> <rect x="370" y="45" width="146" height="64" rx="10" fill="#E7FBF3" stroke="#10B981" stroke-width="2"/> <text x="443" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#065F46">enriched_df</text> <text x="443" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#065F46">name | goals | league</text> <text x="443" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#065F46">More columns added!</text> <!-- Concat Vertical --> <rect x="10" y="134" width="520" height="102" rx="14" fill="#FFF4E3" stroke="#FFB703" stroke-width="2"/> <text x="26" y="157" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#9A4800">CONCAT (Stacking Rows with Matching Columns)</text> <rect x="26" y="169" width="145" height="54" rx="9" fill="#FFFFFF" stroke="#FFB703" stroke-width="1.8"/> <text x="98" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#010C2A">season_2024</text> <text x="98" y="209" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#475569">500 player rows</text> <text x="188" y="201" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#FC8700">+</text> <rect x="206" y="169" width="130" height="54" rx="9" fill="#FFFFFF" stroke="#FFB703" stroke-width="1.8"/> <text x="271" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#010C2A">season_2025</text> <text x="271" y="209" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#475569">500 player rows</text> <text x="353" y="201" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#10B981">&rarr;</text> <rect x="370" y="169" width="146" height="54" rx="9" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/> <text x="443" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#065F46">all_seasons</text> <text x="443" y="209" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#065F46">1,000 rows stacked!</text> </svg> </div> <div style="display:flex;flex-direction:column;gap:12px;"> <div class="info-card is-sky"> <h3 style="font-size:1.08rem;">Why Engineer New Features?</h3> <p style="font-size:0.94rem;color:var(--th-navy-2);">
+                Total goals can mislead you if Player A played <strong>3,000 minutes</strong> and Player B played <strong>900 minutes</strong>. Creating <span class="code-term">goals_per_90</span> makes comparisons fair! </p> </div> <div class="info-card is-teal"> <h3 style="font-size:1.08rem;">Which Merge Type Should You Use?</h3> <p style="font-size:0.94rem;color:var(--th-navy-2);"> <strong><span class="code-term">how="inner"</span></strong> keeps only rows present in both tables.<br> <strong><span class="code-term">how="left"</span></strong> keeps ALL rows from your main left table — usually safest for analysis! </p> </div> <div class="info-card is-orange"> <h3 style="font-size:1.08rem;">Pro Check <span lang="ar" dir="rtl" class="ar-inline">· نصيحة سريعة</span></h3> <p style="font-size:0.92rem;color:var(--th-navy-2);">
+                Always compare <span class="code-term">df.shape</span> before and after <span class="code-term">merge()</span> so duplicate keys don't secretly multiply your rows. </p> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 05 · Feature Creation &amp; Merging</span> <span>Slide 2 of 7</span> </footer> </section> <!-- SLIDE 3: INTERACTIVE STEP TABS --> <section class="slide" data-title="4-Step Feature &amp; Merge Toolkit"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Interactive Toolkit</span> <span class="ar-tag"><span lang="ar" dir="rtl">خطوات التطبيق</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Click Through the 4 Core Operations</h2> <p class="slide-sub">Master these four Pandas patterns and you can build almost any custom table in Colab.</p> </div> <div data-step-group style="display:flex;flex-direction:column;gap:14px;"> <div class="step-tabs" role="tablist" aria-label="Feature and merge steps"> <button type="button" class="step-tab-btn" data-step-target="s5-1" aria-selected="true"> <span class="step-num-badge">1</span> <span>Vectorized Math</span> </button> <button type="button" class="step-tab-btn" data-step-target="s5-2" aria-selected="false"> <span class="step-num-badge">2</span> <span>Custom .apply()</span> </button> <button type="button" class="step-tab-btn" data-step-target="s5-3" aria-selected="false"> <span class="step-num-badge">3</span> <span>pd.merge()</span> </button> <button type="button" class="step-tab-btn" data-step-target="s5-4" aria-selected="false"> <span class="step-num-badge">4</span> <span>pd.concat()</span> </button> </div> <div class="step-panel-box" data-step-panel="s5-1"> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Calculated Columns (Vectorized Math)</h3> <p style="font-size:0.96rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Pandas lets you add, subtract, or divide entire columns in one line without writing a <span class="code-term">for</span> loop. </p> <div class="info-card is-mint" style="padding:10px 14px;"> <span style="font-size:0.9rem;font-weight:700;color:var(--th-mint-text);">Use this whenever your formula uses basic arithmetic (+, -, *, /).</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Vectorized Formula</span></div> <pre><code>df["goal_contrib"] = df["goals"] + df["assists"]
+df["goals_per_90"] = (df["goals"] / df["minutes"]) * 90
+df["goals_per_90"] = df["goals_per_90"].round(2)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s5-2" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Custom Categories with <span class="code-term">.apply()</span></h3> <p style="font-size:0.96rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Need <span class="code-term">if / elif / else</span> labels? Write a clean Python function (from your Python Basics course!) and apply it down a column. </p> <div class="info-card is-sky" style="padding:10px 14px;"> <span style="font-size:0.9rem;font-weight:700;color:var(--th-cobalt-text);">Great for creating tiers like "Elite", "Solid", or "Rising".</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · .apply() Pattern</span></div> <pre><code>def rate_tier(g90):
+    if g90 &gt;= 0.7: return "Elite"
+    if g90 &gt;= 0.4: return "Starter"
+    return "Support"
+
+df["tier"] = df["goals_per_90"].apply(rate_tier)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s5-3" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Join Related Tables with <span class="code-term">pd.merge()</span></h3> <p style="font-size:0.96rem;color:var(--th-navy-2);margin-bottom:10px;">
+                Match rows across two tables using a shared ID column. If column names differ, use <span class="code-term">left_on=</span> and <span class="code-term">right_on=</span>. </p> <div class="info-card is-teal" style="padding:10px 14px;"> <span style="font-size:0.9rem;font-weight:700;color:var(--th-teal-text);">Always specify how="left" or how="inner" explicitly!</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Relational Merge</span></div> <pre><code>full_df = pd.merge(
+    players_df,
+    clubs_df,
+    on="club_id",
+    how="left"
+)</code></pre> </div> </div> <div class="step-panel-box" data-step-panel="s5-4" hidden> <div> <h3 style="font-size:1.2rem;margin-bottom:6px;">Stack Tables with <span class="code-term">pd.concat()</span></h3> <p style="font-size:0.96rem;color:var(--th-navy-2);margin-bottom:10px;">
+                When you have monthly or seasonal files with identical columns, pass them as a list to <span class="code-term">pd.concat()</span> and reset the index. </p> <div class="info-card is-orange" style="padding:10px 14px;"> <span style="font-size:0.9rem;font-weight:700;color:var(--th-orange-text);">Use ignore_index=True so row numbers go 0, 1, 2... cleanly.</span> </div> </div> <div class="code-card compact-code"> <div class="code-card-header"><span>Colab · Vertical Concat</span></div> <pre><code>all_seasons = pd.concat(
+    [df_2024, df_2025],
+    ignore_index=True
+)
+print(all_seasons.shape)</code></pre> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 05 · Interactive Toolkit</span> <span>Slide 3 of 7</span> </footer> </section> <!-- SLIDE 4: COPYABLE COLAB CODE CARD --> <section class="slide" data-title="Live Colab Demo — Football Feature &amp; Merge"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill">Live Demo · Google Colab</span> <span class="ar-tag"><span lang="ar" dir="rtl">دليل الكود</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;"> <div> <h2 class="slide-headline">Run This Complete Example in Colab</h2> <p class="slide-sub">Copy, run in one cell, and inspect how two small tables become an analysis-ready scout report.</p> </div> <span class="lesson-pill is-mint">Zero setup · Works out of the box</span> </div> <div class="code-card compact-code"> <div class="code-card-header"> <span>session_05_feature_merge_demo.py</span> <button type="button" class="copy-code-btn" data-copy-target="s5-colab-code">Copy Code</button> </div> <pre><code id="s5-colab-code">import pandas as pd
+
+players = pd.DataFrame({
+    "player": ["Salah", "Haaland", "Bellingham", "Yamal"],
+    "club_id": ["LIV", "MCI", "RMA", "BAR"],
+    "goals": [19, 27, 19, 7], "assists": [10, 5, 6, 9], "minutes": [2520, 2560, 2320, 2190]
+})
+clubs = pd.DataFrame({"club_id": ["LIV", "MCI", "RMA"], "league": ["EPL", "EPL", "LaLiga"]})
+
+# 1. Engineer calculated columns + 2. Apply custom tier
+players["g_plus_a"] = players["goals"] + players["assists"]
+players["g_a_per_90"] = ((players["g_plus_a"] / players["minutes"]) * 90).round(2)
+players["impact_tier"] = players["g_a_per_90"].apply(lambda x: "Elite" if x &gt;= 0.9 else "Strong")
+
+# 3. Left merge so Yamal is kept even if BAR isn't in clubs yet
+scout_df = pd.merge(players, clubs, on="club_id", how="left")
+print(scout_df[["player", "league", "g_a_per_90", "impact_tier"]])</code></pre> </div> </div> <footer class="slide-footer"> <span>Session 05 · Google Colab Demo</span> <span>Slide 4 of 7</span> </footer> </section> <!-- SLIDE 5: GUIDED PRACTICE --> <section class="slide" data-title="Guided Practice — Your Hands-On Turn"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-orange">Guided Practice</span> <span class="ar-tag"><span lang="ar" dir="rtl">تدريب موجّه</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Your Turn in Colab, Omar!</h2> <p class="slide-sub">Answer these 3 live challenges using the <span class="code-term">scout_df</span> table (or our Spotify tracks &amp; artists CSVs).</p> </div> <div class="grid-2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;"> <div class="practice-card"> <span class="practice-badge">Challenge 01 · Math</span> <h3 style="font-size:1.08rem;">Goal Share %</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Create a new column <span class="code-term">goal_share_pct</span> showing what percentage of <span class="code-term">g_plus_a</span> comes from goals alone. </p> <div class="info-card is-sky" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-cobalt-text);">Hint: (goals / g_plus_a) * 100</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Challenge 02 · .apply()</span> <h3 style="font-size:1.08rem;">Workload Label</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Write a function <span class="code-term">workload(mins)</span> that returns <span class="code-term">"Heavy"</span> if <span class="code-term">minutes &gt;= 2400</span> else <span class="code-term">"Balanced"</span>, and apply it. </p> <div class="info-card is-teal" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-teal-text);">Then check .value_counts()!</span> </div> </div> <div class="practice-card"> <span class="practice-badge">Challenge 03 · Merge Audit</span> <h3 style="font-size:1.08rem;">Spot Missing Keys</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+              Run <span class="code-term">scout_df["league"].isna().sum()</span>. Why did Yamal get <span class="code-term">NaN</span>, and how would <span class="code-term">how="inner"</span> change the row count? </p> <div class="info-card is-orange" style="padding:8px 12px;margin-top:auto;"> <span style="font-size:0.82rem;font-weight:700;color:var(--th-orange-text);">Try switching left &harr; inner live!</span> </div> </div> </div> </div> <footer class="slide-footer"> <span>Session 05 · Guided Practice</span> <span>Slide 5 of 7</span> </footer> </section> <!-- SLIDE 6: WEEKLY MISSION --> <section class="slide" data-title="Weekly Mission — Independent Practice"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-mint">Weekly Mission</span> <span class="ar-tag"><span lang="ar" dir="rtl">مهمة الأسبوع</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div class="grid-2-wide"> <div style="display:flex;flex-direction:column;gap:12px;"> <h2 class="slide-headline">This Week's Mission <span lang="ar" dir="rtl" class="ar-inline">· مهمة الأسبوع</span></h2> <p class="slide-sub">Bring two related tables together in Google Colab and engineer custom metrics before Session 06.</p> <div class="info-card is-mint"> <h3 style="font-size:1.05rem;">3 Concrete Deliverables</h3> <ol class="mission-list"> <li><strong>Combine 2 Tables:</strong> Merge two related CSVs (e.g., Matches + Teams or Tracks + Artists) with <span class="code-term">pd.merge(..., how="left")</span> and print <span class="code-term">.shape</span> before &amp; after.</li> <li><strong>Engineer 2 New Features:</strong> Create 1 calculated ratio column and 1 category column using <span class="code-term">.apply()</span>.</li> <li><strong>Rank Top 5:</strong> Sort by your new calculated metric and write 2 short Markdown sentences explaining what surprised you.</li> </ol> </div> </div> <div class="aside-stack"> <div class="info-card is-sky" style="width:100%;"> <h3 style="font-size:1.02rem;">Next Session Prep</h3> <p style="font-size:0.9rem;color:var(--th-navy-2);">
+                Next week we start <strong>Session 06: Core Charts</strong>! Be ready to share your screen to walk through your merged table. </p> </div>
+</div> </div>
+        <div class="mission-checklist" data-student-checklist="th_omar_checklist_session_05_feature_merging">
+          <div class="mission-checklist-head">
+            <span class="mission-checklist-title">✅ Your Mission Checklist (Saved automatically)</span>
+            <span class="mission-checklist-status" data-checklist-status>0 / 3 completed</span>
+          </div>
+          <div class="mission-checklist-grid">
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m1">
+              <span>Merge 2 related tables cleanly using pd.merge()</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m2">
+              <span>Create 1 calculated ratio column and 1 .apply() label column</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-item-key="m3">
+              <span>Sort top 5 by your new metric and write 2 Markdown takeaways</span>
+            </label>
+          </div>
+        </div> </div> <footer class="slide-footer"> <span>Session 05 · Weekly Mission</span> <span>Slide 6 of 7</span> </footer> </section> <!-- SLIDE 7: QUICK CHECK QUIZ --> <section class="slide" data-title="Quick Check Quiz — Feature &amp; Merge"> <header class="slide-header"> <div class="slide-header-meta"> <div class="brand-chip"> <img src="../../templates/logo_small.jpg" alt="Tech Hero Academy Logo"> <span class="brand-chip-title">TECH HERO ACADEMY</span> </div> <span class="lesson-pill is-purple">Quick Check</span> <span class="ar-tag"><span lang="ar" dir="rtl">اختبر فهمك</span></span> </div> <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"> <a class="hub-back-link" href="https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a> <a class="hub-back-link" href="../../index.html">&larr; Back to Hub</a> </div> </header> <div class="slide-body"> <div> <h2 class="slide-headline">Quick Check <span lang="ar" dir="rtl" class="ar-inline">· اختبر فهمك</span></h2> <p class="slide-sub" style="margin-top:4px;">
+            You have <span class="code-term">orders_df</span> (1,000 rows) and <span class="code-term">vip_customers_df</span> (120 rows). You want to keep ALL 1,000 orders and attach VIP status where a match exists on <span class="code-term">customer_id</span>. What should you run? </p> </div> <div data-quiz style="display:flex;flex-direction:column;gap:12px;"> <div class="quiz-grid"> <button type="button" class="quiz-option" data-correct="false" data-feedback="Not quite! pd.concat() stacks rows vertically instead of matching customer_id columns side-by-side."> <span class="quiz-letter">A</span> <span><span class="code-term">pd.concat([orders_df, vip_customers_df])</span></span> </button> <button type="button" class="quiz-option" data-correct="true" data-feedback="Spot on! how='left' preserves all 1,000 rows from orders_df and attaches VIP info where customer_id matches."> <span class="quiz-letter">B</span> <span><span class="code-term">pd.merge(orders_df, vip_customers_df, on="customer_id", how="left")</span></span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Close, but how='inner' drops non-VIP orders — you would lose rows from your 1,000 orders!"> <span class="quiz-letter">C</span> <span><span class="code-term">pd.merge(orders_df, vip_customers_df, on="customer_id", how="inner")</span></span> </button> <button type="button" class="quiz-option" data-correct="false" data-feedback="Not quite! .apply() transforms values within a DataFrame; it does not join two tables by key."> <span class="quiz-letter">D</span> <span><span class="code-term">orders_df.apply(vip_customers_df)</span></span> </button> </div> <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"> <div class="quiz-feedback" hidden style="flex:1 1 320px;"></div> </div> </div> </div> <footer class="slide-footer"> <span>Session 05 · Quick Check</span> <span>Slide 7 of 7</span> </footer> </section> </main> <nav class="deck-controls" aria-label="Slide navigation"> <button type="button" class="deck-btn" id="prev-slide" aria-label="Previous slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> </button> <span class="deck-counter" id="slide-counter">1 / 7</span> <button type="button" class="deck-btn" id="next-slide" aria-label="Next slide"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg> </button> <button type="button" class="deck-btn" id="toggle-overview" aria-label="Slide overview" aria-expanded="false"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> </button> <button type="button" class="deck-btn" id="toggle-fullscreen" aria-label="Toggle fullscreen"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> </button> </nav> <div class="overview-overlay" id="overview-overlay" hidden> <div class="overview-panel" role="dialog" aria-modal="true" aria-label="Slide overview"> <div class="overview-head"> <h2 style="font-size:1.25rem;">Session 05 Slides · <span lang="ar" dir="rtl">نظرة عامة</span></h2> <button type="button" class="deck-btn" id="close-overview" aria-label="Close overview"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> </button> </div> <div class="overview-grid" id="overview-grid"></div> </div> </div> <script src="../../templates/tech_hero_slides.js"></script>
+</body>
+</html>

@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics Learning Roadmap — Omar | Tech Hero Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="templates/tech_hero_slides.css">
+  <style>
+    html {
+      background: #E9F3FE;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: block;
+      min-block-size: 100dvh;
+      padding: 0;
+      margin: 0;
+      background-color: var(--th-canvas);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(14, 219, 239, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 90% 12%, rgba(255, 183, 3, 0.15) 0%, transparent 28%),
+        radial-gradient(circle at 82% 76%, rgba(124, 58, 237, 0.08) 0%, transparent 34%);
+      color: var(--th-navy);
+      font-family: var(--th-font-body);
+    }
+
+    .hub-shell {
+      inline-size: min(1280px, 100%);
+      margin-inline: auto;
+      padding-block: 18px 56px;
+      padding-inline: clamp(14px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Sticky Topbar */
+    .hub-topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 8px 16px;
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hub-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--th-surface-mint);
+      border: 2px solid var(--th-mint);
+      color: var(--th-mint-text);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .progress-mini-track {
+      inline-size: 68px;
+      block-size: 8px;
+      background: rgba(16, 185, 129, 0.22);
+      border-radius: var(--th-radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-mini-fill {
+      block-size: 100%;
+      inline-size: 0%;
+      background: var(--th-mint);
+      border-radius: var(--th-radius-pill);
+      transition: inline-size 0.28s ease;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface);
+      border: 1.5px solid var(--th-border);
+      color: var(--th-muted);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--th-rose);
+      color: var(--th-rose-text);
+      background: #FFF1F2;
+    }
+
+    .toggle-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      color: var(--th-cobalt-text);
+      border-radius: var(--th-radius-pill);
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .toggle-all-btn:hover {
+      background: #D6EDFF;
+      border-color: var(--th-cobalt);
+      transform: translateY(-1px);
+    }
+
+    .toggle-all-btn svg {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-all-btn[aria-expanded="false"] svg {
+      transform: rotate(-90deg);
+    }
+
+    /* Collapsible Native <details> Sections */
+    details.hub-details {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      box-shadow: var(--th-shadow-soft);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    details.hub-details[hidden] {
+      display: none;
+    }
+
+    details.hub-details > summary.hub-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(237, 247, 255, 0.92) 100%);
+      transition: background-color 0.16s ease;
+    }
+
+    details.hub-details > summary.hub-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.hub-details > summary.hub-summary::marker {
+      content: "";
+    }
+
+    details.hub-details > summary.hub-summary:hover {
+      background: linear-gradient(90deg, #FFFFFF 0%, #E2F1FF 100%);
+    }
+
+    details.hub-details > summary.hub-summary:focus-visible {
+      outline: 3px solid var(--th-orange);
+      outline-offset: -3px;
+      border-radius: var(--th-radius-xl);
+    }
+
+    details.hub-details[open] > summary.hub-summary {
+      border-block-end: 1.5px solid var(--th-border);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      min-inline-size: 0;
+    }
+
+    .summary-title {
+      font-family: var(--th-font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--th-navy);
+      line-height: 1.25;
+    }
+
+    .summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .summary-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px;
+      border-radius: var(--th-radius-pill);
+      background: var(--th-surface);
+      border: 1.5px solid var(--th-border);
+      font-family: var(--th-font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+    }
+
+    .hub-chevron {
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      color: var(--th-cobalt-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, background-color 0.16s ease;
+    }
+
+    details.hub-details[open] > summary.hub-summary .hub-chevron {
+      transform: rotate(180deg);
+      background: var(--th-cobalt);
+      border-color: var(--th-cobalt);
+      color: #FFFFFF;
+    }
+
+    .hub-details-body {
+      padding: 16px 20px 20px;
+    }
+
+    details.hub-details.is-seamless > .hub-details-body {
+      padding: 0;
+    }
+
+    details.hub-details.is-seamless .hub-hero,
+    details.hub-details.is-seamless .controls-panel {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    details.hub-details.track-group[data-track-group="kickoff"] > summary.hub-summary {
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--th-surface-teal) 100%);
+    }
+
+    details.hub-details.track-group[data-track-group="track-1"] > summary.hub-summary {
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--th-surface-sky) 100%);
+    }
+
+    details.hub-details.track-group[data-track-group="track-2"] > summary.hub-summary {
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--th-surface-orange) 100%);
+    }
+
+    .tracks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero Banner */
+    .hub-hero {
+      position: relative;
+      background-color: #FDFEFF;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(255, 183, 3, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 14% 85%, rgba(14, 219, 239, 0.18) 0%, transparent 44%),
+        radial-gradient(rgba(29, 104, 212, 0.045) 1px, transparent 1px),
+        linear-gradient(135deg, #FFFFFF 0%, #EDF7FF 58%, #E6FAFC 100%);
+      background-size: auto, auto, 22px 22px, auto;
+      border: 1.5px solid rgba(186, 214, 247, 0.95);
+      border-radius: var(--th-radius-xl);
+      padding: clamp(22px, 3.2vw, 34px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 24px 60px rgba(1, 12, 42, 0.09),
+        0 4px 16px rgba(29, 104, 212, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      max-inline-size: 860px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--th-surface-orange);
+      border: 2px solid var(--th-amber);
+      color: var(--th-orange-text);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--th-navy);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      max-inline-size: 66ch;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-block-start: 2px;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 5px 13px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--th-navy);
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .stat-badge.is-mint { border-color: var(--th-mint); background: var(--th-surface-mint); color: var(--th-mint-text); }
+    .stat-badge.is-teal { border-color: var(--th-teal); background: var(--th-surface-teal); color: var(--th-teal-text); }
+    .stat-badge.is-sky { border-color: var(--th-sky); background: var(--th-surface-sky); color: var(--th-cobalt-text); }
+    .stat-badge.is-orange { border-color: var(--th-amber); background: var(--th-surface-orange); color: var(--th-orange-text); }
+    .stat-badge.is-purple { border-color: #C4B5FD; background: var(--th-surface-purple); color: var(--th-purple-text); }
+
+    .hero-progress-card {
+      inline-size: 100%;
+      max-inline-size: 560px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .hero-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--th-navy);
+      flex-wrap: wrap;
+    }
+
+    .hero-progress-track {
+      inline-size: 100%;
+      block-size: 12px;
+      background: #E2EEF9;
+      border-radius: var(--th-radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--th-border);
+    }
+
+    .hero-progress-fill {
+      block-size: 100%;
+      inline-size: 0%;
+      background: linear-gradient(90deg, var(--th-teal) 0%, var(--th-cobalt) 55%, var(--th-mint) 100%);
+      border-radius: var(--th-radius-pill);
+      transition: inline-size 0.3s ease;
+    }
+
+    /* Weekly Rhythm & Portfolio Strip */
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--th-navy);
+    }
+
+    .panel-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--th-cobalt-text);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 4px 12px;
+    }
+
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rhythm-block {
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rhythm-block.is-teal { background: var(--th-surface-teal); border-color: var(--th-teal); }
+    .rhythm-block.is-sky { background: var(--th-surface-sky); border-color: var(--th-sky); }
+    .rhythm-block.is-orange { background: var(--th-surface-orange); border-color: var(--th-amber); }
+    .rhythm-block.is-purple { background: var(--th-surface-purple); border-color: #C4B5FD; }
+
+    .rhythm-time {
+      font-family: var(--th-font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--th-navy);
+    }
+
+    .rhythm-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--th-navy);
+    }
+
+    .rhythm-desc {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.4;
+    }
+
+    .portfolio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .portfolio-item {
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      border-radius: var(--th-radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .portfolio-item-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--th-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .portfolio-item-desc {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--th-muted);
+      line-height: 1.42;
+    }
+
+    /* Controls Panel: Search + Single-Row Scrollable Filter Tabs */
+    .controls-panel {
+      background: var(--th-surface);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--th-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 14px;
+      inline-size: 20px;
+      block-size: 20px;
+      color: var(--th-cobalt);
+      pointer-events: none;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      min-block-size: 46px;
+      padding-inline: 44px 44px;
+      padding-block: 10px;
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      font-family: var(--th-font-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--th-navy);
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--th-muted);
+      font-weight: 600;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--th-surface);
+      border-color: var(--th-cobalt);
+      box-shadow: 0 0 0 4px rgba(29, 104, 212, 0.14);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      inset-inline-end: 10px;
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #E2EEF9;
+      color: var(--th-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .clear-search-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .clear-search-btn:hover {
+      background: var(--th-sky);
+    }
+
+    .results-meta {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--th-muted);
+      background: var(--th-surface-sky);
+      border: 1.5px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 7px 14px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-gutter: stable;
+      gap: 8px;
+      padding-block-end: 4px;
+      scroll-snap-type: inline proximity;
+    }
+
+    .filter-tab {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--th-canvas);
+      border: 2px solid var(--th-border);
+      color: var(--th-navy-2);
+      border-radius: var(--th-radius-pill);
+      padding: 8px 15px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .filter-tab:hover {
+      transform: translateY(-1px);
+      border-color: var(--th-cobalt);
+      background: var(--th-surface-sky);
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      background: var(--th-navy);
+      border-color: var(--th-navy);
+      color: #FFFFFF;
+      box-shadow: var(--th-shadow-soft);
+    }
+
+    .filter-tab[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 18px;
+      inset-block-end: -2px;
+      border-block-end: 3px solid var(--th-cyan);
+    }
+
+    .filter-tab.is-capstones[aria-pressed="true"] {
+      background: var(--th-orange);
+      border-color: var(--th-orange);
+      color: #FFFFFF;
+    }
+
+    .filter-tab.is-capstones[aria-pressed="true"]::after {
+      border-block-end-color: var(--th-navy);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      block-size: 22px;
+      padding-inline: 6px;
+      border-radius: var(--th-radius-pill);
+      font-family: var(--th-font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(1, 12, 42, 0.08);
+      color: inherit;
+    }
+
+    .filter-tab[aria-pressed="true"] .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Lessons Grid */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .lesson-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFF 100%);
+      border: 1.5px solid rgba(186, 214, 247, 0.95);
+      border-radius: var(--th-radius-lg);
+      padding: 18px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 10px 28px rgba(1, 12, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      overflow: hidden;
+    }
+
+    .lesson-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 5px;
+      background: linear-gradient(90deg, var(--track-accent, var(--th-teal)) 0%, var(--th-cyan) 100%);
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 18px 40px rgba(1, 12, 42, 0.11);
+      border-color: var(--track-accent, var(--th-cobalt));
+    }
+
+    .lesson-card.is-completed {
+      background: linear-gradient(180deg, #F3FDF9 0%, #FFFFFF 36%);
+      border-color: var(--th-mint);
+    }
+
+    .lesson-card[data-track="kickoff"] { --track-accent: var(--th-teal); }
+    .lesson-card[data-track="track-1"] { --track-accent: var(--th-cobalt); }
+    .lesson-card[data-track="track-2"] { --track-accent: var(--th-orange); }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-block-start: 4px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lesson-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+      border: 1.5px solid var(--th-sky);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 11px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .lesson-num-badge .num-mono {
+      font-family: var(--th-font-mono);
+      font-weight: 700;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: var(--th-radius-pill);
+      padding: 3px 10px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      border: 1.5px solid transparent;
+    }
+
+    .type-badge.is-kickoff {
+      background: var(--th-surface-teal);
+      color: var(--th-teal-text);
+      border-color: var(--th-teal);
+    }
+
+    .type-badge.is-track1 {
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+      border-color: var(--th-sky);
+    }
+
+    .type-badge.is-track2 {
+      background: var(--th-surface-purple);
+      color: var(--th-purple-text);
+      border-color: #D8B4FE;
+    }
+
+    .type-badge.is-capstone {
+      background: var(--th-surface-orange);
+      color: var(--th-orange-text);
+      border-color: var(--th-amber);
+    }
+
+    .ready-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--th-surface-mint);
+      color: var(--th-mint-text);
+      border: 1.5px solid var(--th-mint);
+      border-radius: var(--th-radius-pill);
+      padding: 3px 9px;
+      font-weight: 800;
+      font-size: 0.76rem;
+    }
+
+    /* Accessible Completion Checkbox */
+    .complete-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--th-canvas);
+      border: 1.5px solid var(--th-border);
+      border-radius: var(--th-radius-pill);
+      padding: 4px 10px 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--th-muted);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .complete-toggle:hover {
+      border-color: var(--th-mint);
+      color: var(--th-mint-text);
+    }
+
+    .complete-toggle input {
+      position: absolute;
+      opacity: 0;
+      inline-size: 1px;
+      block-size: 1px;
+    }
+
+    .complete-box {
+      inline-size: 19px;
+      block-size: 19px;
+      border-radius: 6px;
+      border: 2px solid var(--th-border);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .complete-toggle input:focus-visible + .complete-box {
+      outline: 3px solid var(--th-orange);
+      outline-offset: 2px;
+    }
+
+    .complete-toggle input:checked + .complete-box {
+      background: var(--th-mint);
+      border-color: var(--th-mint);
+      color: #FFFFFF;
+    }
+
+    .lesson-card.is-completed .complete-toggle {
+      background: var(--th-surface-mint);
+      border-color: var(--th-mint);
+      color: var(--th-mint-text);
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .track-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--th-muted);
+    }
+
+    .card-title {
+      font-family: var(--th-font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--th-navy);
+    }
+
+    .card-output {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+      line-height: 1.48;
+      background: var(--th-canvas);
+      border: 1px solid var(--th-border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .card-output strong {
+      color: var(--th-cobalt-text);
+    }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-block-start: 2px;
+    }
+
+    .tool-chip {
+      font-family: var(--th-font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--th-surface-sky);
+      color: var(--th-cobalt-text);
+      border: 1px solid var(--th-border);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-block-start: 10px;
+      border-block-start: 1.5px solid rgba(200, 221, 245, 0.7);
+    }
+
+    .card-actions.is-single {
+      grid-template-columns: 1fr;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-block-size: 42px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .action-btn svg {
+      inline-size: 17px;
+      block-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .action-btn.is-slides {
+      grid-column: 1 / -1;
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(29, 104, 212, 0.22);
+    }
+
+    .action-btn.is-slides:hover {
+      background: #1655B3;
+      transform: translateY(-1px);
+    }
+
+    .action-btn.is-notebook {
+      background: var(--th-surface-orange);
+      border-color: var(--th-amber);
+      color: var(--th-orange-text);
+    }
+
+    .action-btn.is-notebook:hover {
+      background: #FFE7C2;
+      border-color: var(--th-orange);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.is-brief {
+      background: var(--th-surface-sky);
+      border-color: var(--th-sky);
+      color: var(--th-cobalt-text);
+    }
+
+    .action-btn.is-brief:hover {
+      background: #D6EDFF;
+      border-color: var(--th-cobalt);
+      transform: translateY(-1px);
+    }
+
+    /* Native Modal Dialog */
+    dialog.brief-dialog {
+      border: 2px solid var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 0;
+      inline-size: min(680px, calc(100vw - 28px));
+      max-block-size: 88dvh;
+      background: var(--th-surface);
+      color: var(--th-navy);
+      box-shadow: 0 28px 70px rgba(1, 12, 42, 0.25);
+      overflow: hidden;
+    }
+
+    dialog.brief-dialog::backdrop {
+      background: rgba(1, 12, 42, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-inner {
+      display: flex;
+      flex-direction: column;
+      max-block-size: 88dvh;
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EDF7FF 100%);
+      border-block-end: 1.5px solid var(--th-border);
+    }
+
+    .dialog-close {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--th-border);
+      background: var(--th-surface);
+      color: var(--th-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dialog-close:hover {
+      background: #FFF1F2;
+      border-color: var(--th-rose);
+      color: var(--th-rose-text);
+    }
+
+    .dialog-body {
+      padding: 18px 22px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--th-muted);
+      margin-block-end: 4px;
+    }
+
+    .rhythm-mini-list {
+      margin: 0;
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--th-navy-2);
+    }
+
+    .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-block-start: 6px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--th-surface);
+      border: 2px dashed var(--th-border);
+      border-radius: var(--th-radius-xl);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-btn {
+      background: var(--th-cobalt);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--th-radius-pill);
+      padding: 9px 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .hub-footer {
+      text-align: center;
+      padding: 18px 16px;
+      color: var(--th-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-block-start: 2px solid rgba(200, 221, 245, 0.75);
+    }
+
+    @media (max-width: 960px) {
+      .roadmap-strip {
+        grid-template-columns: 1fr;
+      }
+      .rhythm-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hub-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-copy {
+        align-items: center;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .lessons-grid, .rhythm-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+      .hub-topbar {
+        border-radius: var(--th-radius-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lesson-card, .filter-tab, .action-btn, .hub-chevron, .toggle-all-btn svg {
+        transition: none;
+      }
+    }
+
+    .drive-folder-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--th-surface-teal);
+      border: 2px solid var(--th-teal);
+      color: var(--th-teal-text);
+      border-radius: var(--th-radius-pill);
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--th-shadow-soft);
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .drive-folder-btn:hover {
+      background: #CCF4F8;
+      border-color: var(--th-cobalt);
+      color: var(--th-cobalt-text);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-shell">
+    <!-- Topbar -->
+    <header class="hub-topbar" aria-label="Course Hub Navigation">
+      <div class="brand-chip">
+        <img src="templates/logo_small.jpg" alt="Tech Hero Academy Logo">
+        <span class="brand-chip-title">TECH HERO ACADEMY</span>
+      </div>
+
+      <div class="hub-topbar-right">
+        <span class="lesson-pill">📊 Data Analytics • Omar</span>
+        <div class="progress-pill" aria-live="polite">
+          <span id="top-progress-text">0 / 17 Completed</span>
+          <div class="progress-mini-track" aria-hidden="true">
+            <div class="progress-mini-fill" id="top-progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="toggle-all-btn" id="toggle-all-btn" aria-expanded="true" title="Collapse all sections">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+          <span>Expand All / Collapse All</span>
+        </button>
+        <button type="button" class="reset-btn" id="reset-progress-btn" title="Reset local completion progress">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Hero Overview -->
+    <details class="hub-details is-seamless" open id="section-hero">
+      <summary class="hub-summary">
+        <div class="summary-left">
+          <span class="summary-title">🚀 Hero Overview &amp; Roadmap Progress</span>
+        </div>
+        <div class="summary-right">
+          <span class="summary-count-pill">17 Sessions</span>
+          <span class="hub-chevron" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+      </summary>
+      <div class="hub-details-body">
+        <section class="hub-hero" aria-label="Course Roadmap Overview">
+          <div class="hero-copy">
+            <span class="hero-kicker">🚀 1-on-1 Roadmap • 17 Sessions • Python + Power BI</span>
+            <h1 class="hero-title">Data Analytics Learning Roadmap</h1>
+            <p class="hero-sub">Welcome, Omar! • Prerequisite: Python Basics (Completed) • Self-Paced Study Hub &amp; Weekly Missions</p>
+            <p class="hero-desc">
+              Turn messy raw numbers into clear decisions using
+              <span class="code-term">Google Colab</span>, <span class="code-term">Pandas</span>,
+              <span class="code-term">Matplotlib / Seaborn</span>, <span class="code-term">GitHub</span>, and
+              <span class="code-term">Microsoft Power BI Desktop</span>.
+            </p>
+
+            <div class="hero-stats">
+              <span class="stat-badge is-mint">✓ Python Basics (10 wks)</span>
+              <span class="stat-badge is-teal">🎯 1 Kickoff Session</span>
+              <span class="stat-badge is-sky">🐍 10 Python &amp; EDA Sessions</span>
+              <span class="stat-badge is-purple">📈 6 Power BI Sessions</span>
+              <span class="stat-badge is-orange">🏆 2 Portfolio Projects</span>
+            </div>
+
+            <div class="hero-progress-card">
+              <div class="hero-progress-head">
+                <span>Roadmap Progress (Saved on this browser)</span>
+                <span id="hero-progress-label">0% • 0 of 17 sessions</span>
+              </div>
+              <div class="hero-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="hero-progressbar">
+                <div class="hero-progress-fill" id="hero-progress-fill"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-block-start:4px;">
+              <a class="drive-folder-btn" href="https://drive.google.com/drive/folders/1pnqq_NBKt6XX31TyGS4vct1BKNp9UImO" target="_blank" rel="noopener noreferrer">📁 Open All Notebooks in Google Drive</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <!-- Collapsible Weekly Rhythm & Portfolio Deliverables -->
+    <details class="hub-details" open id="section-rhythm">
+      <summary class="hub-summary">
+        <div class="summary-left">
+          <span class="summary-title">🧭 How Each Session Works &amp; Portfolio Projects</span>
+        </div>
+        <div class="summary-right">
+          <span class="summary-count-pill">4 Blocks • 2 Projects</span>
+          <span class="hub-chevron" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+      </summary>
+      <div class="hub-details-body">
+        <section class="roadmap-strip" aria-label="Weekly Session Rhythm and Portfolio Deliverables">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2 class="panel-title">Your 4-Step Session Flow</h2>
+              <span class="panel-note">Hands-on practice first — code along in Google Colab &amp; Power BI</span>
+            </div>
+            <div class="rhythm-grid">
+              <div class="rhythm-block is-teal">
+                <span class="rhythm-time">Step 1</span>
+                <span class="rhythm-name">Quick Recap</span>
+                <span class="rhythm-desc">Review last week's notebook and highlight one key takeaway.</span>
+              </div>
+              <div class="rhythm-block is-sky">
+                <span class="rhythm-time">Step 2</span>
+                <span class="rhythm-name">Core Concept</span>
+                <span class="rhythm-desc">Learn one focused skill directly inside Google Colab or Power BI.</span>
+              </div>
+              <div class="rhythm-block is-orange">
+                <span class="rhythm-time">Step 3</span>
+                <span class="rhythm-name">Hands-On Lab</span>
+                <span class="rhythm-desc">Solve 2–3 real dataset questions by typing and testing code yourself.</span>
+              </div>
+              <div class="rhythm-block is-purple">
+                <span class="rhythm-time">Step 4</span>
+                <span class="rhythm-name">Weekly Mission</span>
+                <span class="rhythm-desc">Complete the mission checklist and save your progress for next session.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2 class="panel-title">Portfolio Deliverables</h2>
+              <span class="lesson-pill is-mint">2 Showcase Projects</span>
+            </div>
+            <div class="portfolio-list">
+              <div class="portfolio-item">
+                <div class="portfolio-item-title">
+                  <span>🐙</span>
+                  <span>GitHub Exploratory Data Analysis (EDA) Repository</span>
+                </div>
+                <p class="portfolio-item-desc">
+                  A clean Google Colab notebook with documented cleaning steps, Matplotlib/Seaborn charts, and a clear README summarizing findings.
+                </p>
+              </div>
+              <div class="portfolio-item">
+                <div class="portfolio-item-title">
+                  <span>📊</span>
+                  <span>Interactive Power BI Dashboard</span>
+                </div>
+                <p class="portfolio-item-desc">
+                  Built natively in Windows Power BI Desktop from a cleaned Track 1 CSV, featuring star-schema relationships, DAX KPI measures, and live walkthrough demo.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <!-- Collapsible Search & Filter Controls -->
+    <details class="hub-details is-seamless" open id="section-controls">
+      <summary class="hub-summary">
+        <div class="summary-left">
+          <span class="summary-title">🔍 Search &amp; Filter Controls</span>
+        </div>
+        <div class="summary-right">
+          <span class="summary-count-pill" id="controls-summary-count">17 / 17 visible</span>
+          <span class="hub-chevron" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+      </summary>
+      <div class="hub-details-body">
+        <section class="controls-panel" aria-label="Search and Filter Sessions">
+          <div class="search-row">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                id="session-search"
+                class="search-input"
+                type="search"
+                placeholder="Search by session number, topic, Pandas/DAX concept, or output (e.g., Colab, groupby, DAX, Kaggle)..."
+                aria-label="Search sessions"
+                autocomplete="off"
+              >
+              <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Clear search" title="Clear search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="results-meta" id="results-meta" aria-live="polite">Showing 17 of 17 sessions</div>
+          </div>
+
+          <div class="filter-tabs" role="toolbar" aria-label="Filter sessions by track">
+            <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">
+              <span>All Sessions</span>
+              <span class="tab-count">17</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="kickoff" aria-pressed="false">
+              <span>🚀 Kickoff</span>
+              <span class="tab-count">1</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="track-1" aria-pressed="false">
+              <span>🐍 Track 1: Python &amp; EDA</span>
+              <span class="tab-count">10</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="track-2" aria-pressed="false">
+              <span>📊 Track 2: Power BI</span>
+              <span class="tab-count">6</span>
+            </button>
+            <button type="button" class="filter-tab is-capstones" data-filter="capstones" aria-pressed="false">
+              <span>🏆 Capstones</span>
+              <span class="tab-count">3</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <!-- Grouped Collapsible Track Sections -->
+    <main id="sessions-main" class="tracks-stack" aria-label="Roadmap Sessions">
+      <details class="hub-details track-group" open id="track-group-kickoff" data-track-group="kickoff">
+        <summary class="hub-summary">
+          <div class="summary-left">
+            <span class="summary-title">🚀 Kickoff — Session 00</span>
+          </div>
+          <div class="summary-right">
+            <span class="summary-count-pill" id="count-kickoff">1 session</span>
+            <span class="hub-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </span>
+          </div>
+        </summary>
+        <div class="hub-details-body">
+          <div class="lessons-grid" id="grid-kickoff"></div>
+        </div>
+      </details>
+
+      <details class="hub-details track-group" open id="track-group-track-1" data-track-group="track-1">
+        <summary class="hub-summary">
+          <div class="summary-left">
+            <span class="summary-title">🐍 Track 1: Python Data Analysis &amp; EDA — Sessions 01–10</span>
+          </div>
+          <div class="summary-right">
+            <span class="summary-count-pill" id="count-track-1">10 sessions</span>
+            <span class="hub-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </span>
+          </div>
+        </summary>
+        <div class="hub-details-body">
+          <div class="lessons-grid" id="grid-track-1"></div>
+        </div>
+      </details>
+
+      <details class="hub-details track-group" open id="track-group-track-2" data-track-group="track-2">
+        <summary class="hub-summary">
+          <div class="summary-left">
+            <span class="summary-title">📊 Track 2: Microsoft Power BI &amp; Dashboards — Sessions 11–16</span>
+          </div>
+          <div class="summary-right">
+            <span class="summary-count-pill" id="count-track-2">6 sessions</span>
+            <span class="hub-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </span>
+          </div>
+        </summary>
+        <div class="hub-details-body">
+          <div class="lessons-grid" id="grid-track-2"></div>
+        </div>
+      </details>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div style="font-size:2.4rem;" aria-hidden="true">🔍</div>
+        <h2 style="font-size:1.3rem;">No matching sessions found</h2>
+        <p style="color:var(--th-muted); font-weight:700;">Try another keyword or reset to view all 17 sessions.</p>
+        <button type="button" class="empty-btn" id="empty-reset-btn">Show All 17 Sessions</button>
+      </div>
+    </main>
+
+    <footer class="hub-footer">
+      Tech Hero Academy • Omar's Data Analytics Student Study Hub
+    </footer>
+  </div>
+
+  <!-- Native Session Brief Modal -->
+  <dialog class="brief-dialog" id="brief-dialog" aria-labelledby="brief-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <div class="card-badges" id="brief-badges" style="margin-block-end:6px;"></div>
+          <h2 id="brief-title" style="font-size:1.35rem;">Session Brief</h2>
+        </div>
+        <button type="button" class="dialog-close" id="brief-close-btn" aria-label="Close session brief">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body" id="brief-body"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "th_omar_da_progress_v1";
+
+      const STARTER_COLAB_CODE = `import pandas as pd
+
+# Load a sample dataset from a CSV file or URL
+df = pd.read_csv("your_dataset.csv")
+
+# 1. Inspect the data and rank the top 5 rows
+print(df.head())
+top5 = df.sort_values(by="rating", ascending=False).head(5)
+
+# 2. Generate a quick bar chart
+top5.plot(kind="bar", x="title", y="rating", title="Top 5 Highest Rated")`;
+
+      const SESSIONS = [
+        {
+          id: "s00",
+          num: "00",
+          track: "kickoff",
+          trackName: "Kickoff • Week 0",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_00_kickoff/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1g4OYZX6zg86EIyMQOPoirKGIhlea4cym",
+          title: "Kickoff — Introduction to Data Analytics",
+          concepts: ["4-Step Workflow", "Google Colab", "Pandas Preview", "Topic Selection"],
+          output: "Run a 4-line Pandas exploration on a fun CSV (FIFA, Spotify, or Netflix) and pick Session 1 topics.",
+          notes: "Your Focus: Explore the 4-step analyst workflow, preview the two-track roadmap, run your first 4-line Pandas demo in Google Colab, and pick your favorite dataset topics.",
+          hasSnippet: true
+        },
+        {
+          id: "s01",
+          num: "01",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_01_intro_pandas/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/181bogYf1ziRU4M7HT4fdztLcU4aFqypb",
+          title: "Intro to Pandas & DataFrames",
+          concepts: ["Google Colab", "read_csv", "head", "info", "describe"],
+          output: "Load a fun CSV and inspect rows, data types, and summary stats.",
+          notes: "Hands-On Goal: Open Google Colab in your browser, load a CSV into a Pandas DataFrame, and type every inspection command yourself."
+        },
+        {
+          id: "s02",
+          num: "02",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_02_filtering_sorting/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1S0AqgPkKCL93xmieFAVtaAUT1FfLWayt",
+          title: "Filtering, Sorting & Slicing",
+          concepts: ["Boolean masks", "loc / iloc", "sort_values"],
+          output: "Answer 5 targeted questions using conditions and top-N rankings.",
+          notes: "Hands-On Goal: Practice boolean masks, loc/iloc slicing, and sorting on datasets you enjoy (FIFA, Spotify, Steam, or Netflix)."
+        },
+        {
+          id: "s03",
+          num: "03",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_03_data_cleaning/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1urUa4BehJwAwFHdvqHblgC3P_vWGDHsc",
+          title: "Data Cleaning",
+          concepts: ["isna / fillna", "duplicates", "dtypes", "strings"],
+          output: "Transform a messy raw CSV into a clean, analysis-ready table.",
+          notes: "Your Focus: Clean missing values, duplicate rows, inconsistent text casing, and numeric column types until your table is analysis-ready."
+        },
+        {
+          id: "s04",
+          num: "04",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_04_grouping_aggregation/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1vB-HU2IZJVjgQ1VuNKIGq2rP8OgZrCNH",
+          title: "Grouping & Aggregation",
+          concepts: ["groupby", "agg", "value_counts", "pivot tables"],
+          output: "Compare performance across categories (teams, genres, or regions).",
+          notes: "Your Focus: Group categories and build clear multi-metric summary tables using groupby(), agg(), and pivot tables."
+        },
+        {
+          id: "s05",
+          num: "05",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_05_feature_merging/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1JEq7yz3u1_8MR4ga4Ns4wTNn2n1wKCxG",
+          title: "Feature Creation & Merging",
+          concepts: ["Calculated columns", "apply", "merge", "concat"],
+          output: "Combine two related tables and engineer new metric columns.",
+          notes: "Your Focus: Merge related tables cleanly by ID key and engineer new ratio columns, tiers, or labels."
+        },
+        {
+          id: "s06",
+          num: "06",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_06_core_charts/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1NHjgJFbaMCI4FMFN8t_-IQqaTTcil7wq",
+          title: "Core Charts (Matplotlib & Seaborn)",
+          concepts: ["Bar plots", "Line plots", "Histograms", "Labels & Titles"],
+          output: "Build 3 clean, readable charts answering specific questions.",
+          notes: "Your Focus: Pick the right chart for each question and add clear titles and labeled X/Y axes every time."
+        },
+        {
+          id: "s07",
+          num: "07",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_07_relationships_outliers/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1NtJ3jJkL0eK2bZBv26k_h0EOsXuoPnDt",
+          title: "Relationships & Outliers",
+          concepts: ["Scatter plots", "Box plots", "Correlation matrices"],
+          output: "Identify trends, distributions, and unusual outliers visually.",
+          notes: "Your Focus: Explore correlations with scatter plots and heatmaps, and spot unusual outliers using box plots."
+        },
+        {
+          id: "s08",
+          num: "08",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_08_guided_mini_eda/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1KFnt4q0Vrv7sLwthpbeG5I4V06KgzbyF",
+          title: "Guided Mini-EDA",
+          concepts: ["EDA workflow", "Insight framing", "Visual evidence"],
+          output: "Complete a structured notebook with 3 data-backed takeaways.",
+          notes: "Your Focus: Combine asking questions, cleaning, exploring, and summarizing into one polished Mini-EDA notebook."
+        },
+        {
+          id: "s09",
+          num: "09",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: true,
+          status: "ready",
+          slidesUrl: "sessions/session_09_python_capstone/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/11Y6h1gyd7QomvlOGTkOdSRNevulkdwMP",
+          title: "Capstone Build",
+          concepts: ["Kaggle dataset", "Cleaning", "Full EDA"],
+          output: "Clean and analyze a Kaggle dataset Omar chooses himself.",
+          notes: "Hands-On Goal: Build your full Kaggle EDA independently in Google Colab and export a clean CSV ready for Power BI."
+        },
+        {
+          id: "s10",
+          num: "10",
+          track: "track-1",
+          trackName: "Track 1: Python Data Analysis & EDA",
+          isCapstone: true,
+          status: "ready",
+          slidesUrl: "sessions/session_10_storytelling_github/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1-DAD-wJT9qjrZK6YumhjC8HRSKY2ZxXz",
+          title: "Storytelling & Showcase",
+          concepts: ["Notebook polish", "Markdown narrative", "GitHub README"],
+          output: "Push project to GitHub and present key findings in 10 minutes.",
+          notes: "Portfolio Milestone: Publishes Project #1 — your GitHub Exploratory Data Analysis (EDA) repository."
+        },
+        {
+          id: "s11",
+          num: "11",
+          track: "track-2",
+          trackName: "Track 2: Microsoft Power BI & Dashboards",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_11_powerbi_setup/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1P1LPg_SFUJ2CW1U2yuFUMUTvK1GESesf",
+          title: "Power BI Setup & Power Query",
+          concepts: ["Interface tour", "CSV import", "Power Query transforms"],
+          output: "Load a cleaned CSV from Track 1 and prep columns in Power Query.",
+          notes: "Setup Note: Use native Windows Power BI Desktop (or a Windows VM on Mac) to run Power Query transforms."
+        },
+        {
+          id: "s12",
+          num: "12",
+          track: "track-2",
+          trackName: "Track 2: Microsoft Power BI & Dashboards",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_12_data_modeling/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1W42lgLoI4JugiVGIxRNM9Mh01wpuP_3e",
+          title: "Data Modeling Basics",
+          concepts: ["Fact vs. Dimension", "Relationships", "Star Schema"],
+          output: "Connect 2–3 related tables cleanly in Model View.",
+          notes: "Your Focus: Connect clean one-to-many Fact-to-Dimension relationships in Model View before building visuals."
+        },
+        {
+          id: "s13",
+          num: "13",
+          track: "track-2",
+          trackName: "Track 2: Microsoft Power BI & Dashboards",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_13_core_visuals/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1PpjUD6jgE6qCbXoD80qEmB5cflTA4Z3b",
+          title: "Core Visuals & Interactivity",
+          concepts: ["KPI cards", "Bar & line charts", "Slicers", "Cross-filtering"],
+          output: "Build a 1-page interactive overview page with working filters.",
+          notes: "Hands-On Goal: Test how slicers and clicking chart bars dynamically cross-filter every neighboring visual."
+        },
+        {
+          id: "s14",
+          num: "14",
+          track: "track-2",
+          trackName: "Track 2: Microsoft Power BI & Dashboards",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_14_dax_measures/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1Ei9ifY0-p3wE3CG1vQ4g92X6YTzXjcFH",
+          title: "Intro to DAX Measures",
+          concepts: ["Columns vs. Measures", "SUM", "AVERAGE", "CALCULATE"],
+          output: "Add 3–4 dynamic KPI measures that respond to slicers.",
+          notes: "Your Focus: Master filter context so your DAX KPI measures stay accurate under every slicer combination."
+        },
+        {
+          id: "s15",
+          num: "15",
+          track: "track-2",
+          trackName: "Track 2: Microsoft Power BI & Dashboards",
+          isCapstone: false,
+          status: "ready",
+          slidesUrl: "sessions/session_15_dashboard_design/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1BTDHXyP8S3ORAZMm5JgZo2MP5WVwyk3d",
+          title: "Dashboard Design & Storytelling",
+          concepts: ["Layout hierarchy", "Color restraint", "Tooltips", "Drill-through"],
+          output: "Refine a multi-visual dashboard for clarity and visual polish.",
+          notes: "Your Focus: Declutter cards, align spacing on a clean grid, and highlight your main takeaways visually."
+        },
+        {
+          id: "s16",
+          num: "16",
+          track: "track-2",
+          trackName: "Track 2: Microsoft Power BI & Dashboards",
+          isCapstone: true,
+          status: "ready",
+          slidesUrl: "sessions/session_16_powerbi_capstone/slides.html",
+          notebookUrl: "https://colab.research.google.com/drive/1mmGHuVQOPLiMPZ4TGmhlOMq3LPUp_Nh_",
+          title: "Power BI Capstone & Demo",
+          concepts: ["End-to-end dashboard", "Live walkthrough", "Portfolio showcase"],
+          output: "Present an interactive dashboard and walk through the business insights.",
+          notes: "Portfolio Milestone: Publishes Project #2 — your interactive Power BI Executive Dashboard."
+        }
+      ];
+
+      const TRACK_META = [
+        {
+          key: "kickoff",
+          total: 1,
+          groupEl: document.getElementById("track-group-kickoff"),
+          gridEl: document.getElementById("grid-kickoff"),
+          countEl: document.getElementById("count-kickoff")
+        },
+        {
+          key: "track-1",
+          total: 10,
+          groupEl: document.getElementById("track-group-track-1"),
+          gridEl: document.getElementById("grid-track-1"),
+          countEl: document.getElementById("count-track-1")
+        },
+        {
+          key: "track-2",
+          total: 6,
+          groupEl: document.getElementById("track-group-track-2"),
+          gridEl: document.getElementById("grid-track-2"),
+          countEl: document.getElementById("count-track-2")
+        }
+      ];
+
+      const sessionsMain = document.getElementById("sessions-main");
+      const emptyState = document.getElementById("empty-state");
+      const searchInput = document.getElementById("session-search");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const resultsMeta = document.getElementById("results-meta");
+      const controlsSummaryCount = document.getElementById("controls-summary-count");
+      const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+      const topProgressText = document.getElementById("top-progress-text");
+      const topProgressFill = document.getElementById("top-progress-fill");
+      const heroProgressLabel = document.getElementById("hero-progress-label");
+      const heroProgressFill = document.getElementById("hero-progress-fill");
+      const heroProgressBar = document.getElementById("hero-progressbar");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      const resetBtn = document.getElementById("reset-progress-btn");
+      const emptyResetBtn = document.getElementById("empty-reset-btn");
+      const allDetails = Array.from(document.querySelectorAll("details.hub-details"));
+
+      const briefDialog = document.getElementById("brief-dialog");
+      const briefTitle = document.getElementById("brief-title");
+      const briefBadges = document.getElementById("brief-badges");
+      const briefBody = document.getElementById("brief-body");
+      const briefCloseBtn = document.getElementById("brief-close-btn");
+
+      let activeFilter = "all";
+      let searchQuery = "";
+      let completedSet = loadProgress();
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? new Set(parsed) : new Set();
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+        } catch {
+          // Ignore storage unavailability
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function syncToggleAllState() {
+        const visibleDetails = allDetails.filter((d) => !d.hidden);
+        const allOpen = visibleDetails.length > 0 && visibleDetails.every((d) => d.open);
+        toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+        toggleAllBtn.title = allOpen ? "Collapse all sections" : "Expand all sections";
+      }
+
+      function updateProgressUI() {
+        const total = SESSIONS.length;
+        const done = SESSIONS.filter((s) => completedSet.has(s.id)).length;
+        const pct = Math.round((done / total) * 100);
+
+        topProgressText.textContent = `${done} / ${total} Completed`;
+        topProgressFill.style.inlineSize = `${pct}%`;
+
+        heroProgressLabel.textContent = `${pct}% • ${done} of ${total} sessions`;
+        heroProgressFill.style.inlineSize = `${pct}%`;
+        heroProgressBar.setAttribute("aria-valuenow", String(done));
+      }
+
+      function getFilteredSessions() {
+        const q = searchQuery.trim().toLowerCase();
+        return SESSIONS.filter((item) => {
+          if (activeFilter === "kickoff" && item.track !== "kickoff") return false;
+          if (activeFilter === "track-1" && item.track !== "track-1") return false;
+          if (activeFilter === "track-2" && item.track !== "track-2") return false;
+          if (activeFilter === "capstones" && !item.isCapstone) return false;
+
+          if (!q) return true;
+          const haystack = [
+            item.num,
+            `session ${item.num}`,
+            item.trackName,
+            item.title,
+            item.output,
+            item.notes,
+            ...item.concepts
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function trackBadgeMeta(item) {
+        if (item.track === "kickoff") return { cls: "is-kickoff", text: "Kickoff" };
+        if (item.track === "track-1") return { cls: "is-track1", text: "Track 1 • Python" };
+        return { cls: "is-track2", text: "Track 2 • Power BI" };
+      }
+
+      function buildCardElement(item) {
+        const isDone = completedSet.has(item.id);
+        const badge = trackBadgeMeta(item);
+
+        const card = document.createElement("article");
+        card.className = `lesson-card${isDone ? " is-completed" : ""}`;
+        card.dataset.track = item.track;
+
+        const chipsHtml = item.concepts
+          .map((c) => `<span class="tool-chip">${escapeHtml(c)}</span>`)
+          .join("");
+
+        const slidesBtnHtml =
+          item.status === "ready" && item.slidesUrl
+            ? `<a class="action-btn is-slides" href="${escapeHtml(item.slidesUrl)}">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                   <rect x="2" y="3" width="20" height="14" rx="2"/>
+                   <path d="M8 21h8M12 17v4"/>
+                 </svg>
+                 <span>Launch Slides</span>
+               </a>`
+            : "";
+
+        const notebookBtnHtml = item.notebookUrl
+          ? `<a class="action-btn is-notebook" href="${escapeHtml(item.notebookUrl)}" target="_blank" rel="noopener noreferrer">
+               <span>📓 Open in Google Colab</span>
+             </a>`
+          : "";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top-row">
+              <div class="card-badges">
+                <span class="lesson-num-badge">Session <span class="num-mono">${escapeHtml(item.num)}</span></span>
+                <span class="type-badge ${badge.cls}">${escapeHtml(badge.text)}</span>
+                ${item.isCapstone ? `<span class="type-badge is-capstone">🏆 Capstone</span>` : ""}
+                ${item.status === "ready" ? `<span class="ready-badge">Deck Ready</span>` : ""}
+              </div>
+              <label class="complete-toggle" title="Mark session complete">
+                <input type="checkbox" data-session-id="${escapeHtml(item.id)}" ${isDone ? "checked" : ""}>
+                <span class="complete-box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                </span>
+                <span>Done</span>
+              </label>
+            </div>
+
+            <div class="card-content" style="margin-block-start:12px;">
+              <span class="track-label">${escapeHtml(item.trackName)}</span>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-output"><strong>Hands-on Output:</strong> ${escapeHtml(item.output)}</p>
+              <div class="tools-row">${chipsHtml}</div>
+            </div>
+          </div>
+
+          <div class="card-actions${slidesBtnHtml || notebookBtnHtml ? "" : " is-single"}">
+            ${slidesBtnHtml}
+            ${notebookBtnHtml}
+            <button type="button" class="action-btn is-brief" data-brief-id="${escapeHtml(item.id)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+              </svg>
+              <span>Session Brief</span>
+            </button>
+          </div>
+        `;
+
+        return card;
+      }
+
+      function renderCards() {
+        const filtered = getFilteredSessions();
+        const isFiltering = activeFilter !== "all" || searchQuery.trim().length > 0;
+
+        resultsMeta.textContent = `Showing ${filtered.length} of ${SESSIONS.length} sessions`;
+        controlsSummaryCount.textContent = `${filtered.length} / ${SESSIONS.length} visible`;
+        clearSearchBtn.classList.toggle("is-visible", searchQuery.trim().length > 0);
+
+        TRACK_META.forEach((meta) => {
+          const items = filtered.filter((s) => s.track === meta.key);
+          meta.gridEl.innerHTML = "";
+
+          if (!items.length) {
+            meta.groupEl.hidden = true;
+            meta.countEl.textContent = `0 / ${meta.total}`;
+            return;
+          }
+
+          meta.groupEl.hidden = false;
+          if (isFiltering) {
+            meta.groupEl.open = true;
+          }
+          meta.countEl.textContent = isFiltering
+            ? `${items.length} / ${meta.total} matching`
+            : `${items.length} ${items.length === 1 ? "session" : "sessions"}`;
+
+          const fragment = document.createDocumentFragment();
+          items.forEach((item) => fragment.appendChild(buildCardElement(item)));
+          meta.gridEl.appendChild(fragment);
+        });
+
+        emptyState.hidden = filtered.length > 0;
+        syncToggleAllState();
+      }
+
+      function openBrief(sessionId) {
+        const item = SESSIONS.find((s) => s.id === sessionId);
+        if (!item) return;
+
+        const badge = trackBadgeMeta(item);
+        briefBadges.innerHTML = `
+          <span class="lesson-num-badge">Session <span class="num-mono">${escapeHtml(item.num)}</span></span>
+          <span class="type-badge ${badge.cls}">${escapeHtml(badge.text)}</span>
+          ${item.isCapstone ? `<span class="type-badge is-capstone">🏆 Capstone</span>` : ""}
+        `;
+        briefTitle.textContent = item.title;
+
+        const snippetBlock = item.hasSnippet
+          ? `<div>
+               <div class="dialog-section-label">Starter Colab Demo Snippet</div>
+               <div class="code-card">
+                 <div class="code-card-header">
+                   <span>session_00_demo.py</span>
+                   <button type="button" class="copy-code-btn" id="dialog-copy-btn">Copy Python</button>
+                 </div>
+                 <pre><code id="dialog-snippet-code">${escapeHtml(STARTER_COLAB_CODE)}</code></pre>
+               </div>
+             </div>`
+          : "";
+
+        const slidesCta =
+          item.status === "ready" && item.slidesUrl
+            ? `<a class="action-btn is-slides" href="${escapeHtml(item.slidesUrl)}">Launch Interactive Slides</a>`
+            : `<span class="lesson-pill">Interactive slides ready — launch the deck above to start</span>`;
+
+        const notebookCta = item.notebookUrl
+          ? `<a class="action-btn is-notebook" href="${escapeHtml(item.notebookUrl)}" target="_blank" rel="noopener noreferrer">📓 Open in Google Colab</a>`
+          : "";
+
+        briefBody.innerHTML = `
+          <div>
+            <div class="dialog-section-label">Hands-On Output</div>
+            <p style="font-weight:700; color:var(--th-navy);">${escapeHtml(item.output)}</p>
+          </div>
+          <div>
+            <div class="dialog-section-label">Key Concepts</div>
+            <div class="tools-row">${item.concepts.map((c) => `<span class="tool-chip">${escapeHtml(c)}</span>`).join("")}</div>
+          </div>
+          <div>
+            <div class="dialog-section-label">Your Focus &amp; Hands-On Goal</div>
+            <p style="font-weight:600; color:var(--th-navy-2);">${escapeHtml(item.notes)}</p>
+          </div>
+          <div>
+            <div class="dialog-section-label">Session Study Checklist</div>
+            <ul class="rhythm-mini-list">
+              <li>Review your previous mission notebook and note 1 highlight.</li>
+              <li>Walk through the core concept in ${item.track === "track-2" ? "Power BI Desktop" : "Google Colab"}.</li>
+              <li>Hands-on lab: solve 2–3 real dataset questions step by step.</li>
+              <li>Complete the interactive Mission Checklist at the end of the slide deck.</li>
+            </ul>
+          </div>
+          ${snippetBlock}
+          <div class="dialog-actions">${slidesCta}${notebookCta}</div>
+        `;
+
+        const copyBtn = document.getElementById("dialog-copy-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(STARTER_COLAB_CODE);
+            } catch {
+              // Ignore clipboard permission errors
+            }
+            copyBtn.textContent = "Copied!";
+            copyBtn.classList.add("is-copied");
+            window.setTimeout(() => {
+              copyBtn.textContent = "Copy Python";
+              copyBtn.classList.remove("is-copied");
+            }, 1500);
+          });
+        }
+
+        briefDialog.showModal();
+      }
+
+      sessionsMain.addEventListener("change", (e) => {
+        const input = e.target.closest('input[type="checkbox"][data-session-id]');
+        if (!input) return;
+        const id = input.dataset.sessionId;
+        if (input.checked) {
+          completedSet.add(id);
+        } else {
+          completedSet.delete(id);
+        }
+        saveProgress();
+        updateProgressUI();
+        input.closest(".lesson-card")?.classList.toggle("is-completed", input.checked);
+      });
+
+      sessionsMain.addEventListener("click", (e) => {
+        const briefBtn = e.target.closest("[data-brief-id]");
+        if (!briefBtn) return;
+        openBrief(briefBtn.dataset.briefId);
+      });
+
+      toggleAllBtn.addEventListener("click", () => {
+        const visibleDetails = allDetails.filter((d) => !d.hidden);
+        const shouldOpen = !visibleDetails.every((d) => d.open);
+        visibleDetails.forEach((d) => {
+          d.open = shouldOpen;
+        });
+        syncToggleAllState();
+      });
+
+      allDetails.forEach((d) => {
+        d.addEventListener("toggle", syncToggleAllState);
+      });
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeFilter = tab.dataset.filter;
+          filterTabs.forEach((t) => {
+            t.setAttribute("aria-pressed", t === tab ? "true" : "false");
+          });
+          tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+          renderCards();
+        });
+      });
+
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        renderCards();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        searchInput.focus();
+        renderCards();
+      });
+
+      emptyResetBtn.addEventListener("click", () => {
+        activeFilter = "all";
+        searchQuery = "";
+        searchInput.value = "";
+        filterTabs.forEach((t) => {
+          t.setAttribute("aria-pressed", t.dataset.filter === "all" ? "true" : "false");
+        });
+        renderCards();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        completedSet = new Set();
+        saveProgress();
+        updateProgressUI();
+        renderCards();
+      });
+
+      briefCloseBtn.addEventListener("click", () => briefDialog.close());
+      briefDialog.addEventListener("click", (e) => {
+        if (e.target === briefDialog) briefDialog.close();
+      });
+
+      updateProgressUI();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
